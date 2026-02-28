@@ -11,8 +11,9 @@ APIs, Canvas, localStorage) and are not tested via unit tests.
 | Theme | `js/ui/theme.js` | Dark/light mode toggle and persistence. |
 | Controls | `js/ui/controls.js` | Resolution, harmony, palette, randomize. |
 | Layers Panel | `js/ui/layers-panel.js` | Layer stack CRUD, drag reorder, config. |
-| Preview | `js/ui/preview.js` | Debounced scaled canvas rendering. |
+| Preview | `js/ui/preview.js` | Debounced scaled canvas rendering + canvas drag. |
 | Download | `js/ui/download.js` | PNG export and share URL generation. |
+| Icons | `js/ui/icons.js` | Lucide icon creation and refresh utility. |
 | Main | `js/main.js` | Entry point that wires all modules. |
 
 ## Theme Module (js/ui/theme.js)
@@ -61,12 +62,16 @@ APIs, Canvas, localStorage) and are not tested via unit tests.
 - **B2: Add** → `#add-layer` button creates a default gradient layer via `createLayer`.
 - **B3: Delete** → Remove button calls `removeLayer()` and re-renders.
 - **B4: Duplicate** → Duplicate button calls `duplicateLayer()` and re-renders.
-- **B5: Reorder** → HTML5 drag-and-drop reorders via `reorderLayer()`.
+- **B5: Reorder** → Pointer-event-based drag from grip handle. Creates a floating
+  clone that follows the cursor, animates other items with translateY to make space.
+  Commits reorder via `reorderLayer()` on drop.
 - **B6: Config** → Expanded panel shows pattern-specific config inputs. Input types
   are derived from the `defaultConfig()` field types. Known enum fields use select
   dropdowns.
 - **B7: Pattern change** → Pattern type dropdown changes the layer's `patternType` and
   resets config to the new pattern's `defaultConfig()`.
+- **B8: Opacity label** → The opacity slider displays a percentage label (e.g. "75%")
+  that updates in real-time during slider interaction.
 
 ### Known Enum Options
 
@@ -74,6 +79,8 @@ APIs, Canvas, localStorage) and are not tested via unit tests.
 - `geometric.shape` → triangles, hexagons, squares, circles, diamonds
 - `particles.style` → dots, bokeh, constellation
 - `text.align` → left, center, right
+- `landscape.style` → mountains, hills, dunes, mesa
+- `celestial.style` → planet, moon, sun, starfield
 
 ### Exports
 
@@ -89,6 +96,12 @@ APIs, Canvas, localStorage) and are not tested via unit tests.
 - **B2: Scaling** → Canvas is scaled down to fit the preview container while
   preserving the target aspect ratio.
 - **B3: Mode toggle** → Dark/light toggle buttons switch the preview variant.
+- **B4: Resize observer** → A ResizeObserver re-renders the preview when the
+  container size changes (e.g. responsive breakpoint transition).
+- **B5: Canvas drag** → Layers with x/y config fields (celestial, text) can be
+  dragged directly on the canvas. Detects the topmost draggable layer under the
+  cursor, anchors the drag offset, updates config in real-time (bypasses debounce),
+  and clamps coordinates to 0-1. Cursor shows grab/grabbing indicators.
 
 ### Exports
 
