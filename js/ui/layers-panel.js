@@ -276,7 +276,8 @@ function createConfigPanel(layer, state, onChange) {
       });
       input.value = currentValue;
       input.addEventListener('change', () => {
-        const newConfig = { ...layer.patternConfig, [fieldName]: input.value };
+        const current = state.layers.find(l => l.id === layer.id);
+        const newConfig = { ...current.patternConfig, [fieldName]: input.value };
         state.layers = updateLayer(state.layers, layer.id, { patternConfig: newConfig });
         onChange();
       });
@@ -286,7 +287,8 @@ function createConfigPanel(layer, state, onChange) {
       input.type = 'checkbox';
       input.checked = currentValue;
       input.addEventListener('change', () => {
-        const newConfig = { ...layer.patternConfig, [fieldName]: input.checked };
+        const current = state.layers.find(l => l.id === layer.id);
+        const newConfig = { ...current.patternConfig, [fieldName]: input.checked };
         state.layers = updateLayer(state.layers, layer.id, { patternConfig: newConfig });
         onChange();
       });
@@ -317,7 +319,8 @@ function createConfigPanel(layer, state, onChange) {
       input.addEventListener('input', () => {
         const val = parseFloat(input.value);
         if (isNaN(val)) return;
-        const newConfig = { ...layer.patternConfig, [fieldName]: val };
+        const current = state.layers.find(l => l.id === layer.id);
+        const newConfig = { ...current.patternConfig, [fieldName]: val };
         state.layers = updateLayer(state.layers, layer.id, { patternConfig: newConfig });
         onChange();
       });
@@ -328,7 +331,8 @@ function createConfigPanel(layer, state, onChange) {
       input.className = 'neu-input';
       input.value = currentValue;
       input.addEventListener('input', () => {
-        const newConfig = { ...layer.patternConfig, [fieldName]: input.value };
+        const current = state.layers.find(l => l.id === layer.id);
+        const newConfig = { ...current.patternConfig, [fieldName]: input.value };
         state.layers = updateLayer(state.layers, layer.id, { patternConfig: newConfig });
         onChange();
       });
