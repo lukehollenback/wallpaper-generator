@@ -533,6 +533,200 @@ export const presets = [
       };
     },
   },
+
+  // 13. Mountain Sunset → gradient background + landscape mountains + celestial sun.
+  {
+    name: 'Mountain Sunset',
+    description: 'Warm sunset gradient behind layered mountain silhouettes with a glowing sun.',
+    createConfig() {
+      return {
+        version: 1,
+        resolution: { width: 1920, height: 1080 },
+        palette: {
+          base: { h: 25, s: 85, l: 55 },
+          harmony: 'analogous',
+          colors: [
+            { h: 355, s: 75, l: 50 },
+            { h: 25, s: 85, l: 55 },
+            { h: 45, s: 90, l: 60 },
+          ],
+        },
+        layers: [
+          {
+            id: 'preset-mtsunset-1',
+            patternType: 'gradient',
+            patternConfig: { type: 'linear', angle: 180, cx: 0.5, cy: 0.5 },
+            opacity: 1,
+            blendMode: 'source-over',
+            filters: { blur: 0, brightness: 1, contrast: 1, hueRotate: 0 },
+          },
+          {
+            id: 'preset-mtsunset-2',
+            patternType: 'celestial',
+            patternConfig: { style: 'sun', size: 0.15, x: 0.75, y: 0.25, hasGlow: true,
+              seed: 10 },
+            opacity: 0.8,
+            blendMode: 'screen',
+            filters: { blur: 0, brightness: 1, contrast: 1, hueRotate: 0 },
+          },
+          {
+            id: 'preset-mtsunset-3',
+            patternType: 'landscape',
+            patternConfig: { style: 'mountains', layers: 5, jaggedness: 0.6, heightMin: 0.2,
+              heightMax: 0.6, horizon: 0.6, seed: 42 },
+            opacity: 1,
+            blendMode: 'source-over',
+            filters: { blur: 0, brightness: 1, contrast: 1, hueRotate: 0 },
+          },
+        ],
+      };
+    },
+  },
+
+  // 14. Moonlit Peaks → dark gradient + landscape mountains + celestial moon with glow.
+  {
+    name: 'Moonlit Peaks',
+    description: 'Dark mountain range under a glowing moon with soft atmospheric light.',
+    createConfig() {
+      return {
+        version: 1,
+        resolution: { width: 1920, height: 1080 },
+        palette: {
+          base: { h: 220, s: 50, l: 20 },
+          harmony: 'analogous',
+          colors: [
+            { h: 210, s: 40, l: 15 },
+            { h: 220, s: 50, l: 20 },
+            { h: 240, s: 45, l: 25 },
+          ],
+        },
+        layers: [
+          {
+            id: 'preset-moonpeak-1',
+            patternType: 'gradient',
+            patternConfig: { type: 'linear', angle: 180, cx: 0.5, cy: 0.5 },
+            opacity: 1,
+            blendMode: 'source-over',
+            filters: { blur: 0, brightness: 1, contrast: 1, hueRotate: 0 },
+          },
+          {
+            id: 'preset-moonpeak-2',
+            patternType: 'celestial',
+            patternConfig: { style: 'moon', size: 0.12, x: 0.3, y: 0.2, hasGlow: true,
+              seed: 77 },
+            opacity: 0.9,
+            blendMode: 'screen',
+            filters: { blur: 0, brightness: 1, contrast: 1, hueRotate: 0 },
+          },
+          {
+            id: 'preset-moonpeak-3',
+            patternType: 'landscape',
+            patternConfig: { style: 'mountains', layers: 4, jaggedness: 0.7, heightMin: 0.15,
+              heightMax: 0.55, horizon: 0.65, seed: 33 },
+            opacity: 1,
+            blendMode: 'source-over',
+            filters: { blur: 0, brightness: 1, contrast: 1, hueRotate: 0 },
+          },
+        ],
+      };
+    },
+  },
+
+  // 15. Alien Planet → noise background + celestial planet with rings + starfield.
+  {
+    name: 'Alien Planet',
+    description: 'An otherworldly ringed planet floating in a starfield over organic noise.',
+    createConfig() {
+      return {
+        version: 1,
+        resolution: { width: 1920, height: 1080 },
+        palette: {
+          base: { h: 270, s: 70, l: 35 },
+          harmony: 'triadic',
+          colors: [
+            { h: 270, s: 70, l: 35 },
+            { h: 30, s: 70, l: 35 },
+            { h: 150, s: 70, l: 35 },
+          ],
+        },
+        layers: [
+          {
+            id: 'preset-alien-1',
+            patternType: 'noise',
+            patternConfig: { scale: 5, octaves: 3, z: 2 },
+            opacity: 1,
+            blendMode: 'source-over',
+            filters: { blur: 0, brightness: 0.8, contrast: 1, hueRotate: 0 },
+          },
+          {
+            id: 'preset-alien-2',
+            patternType: 'celestial',
+            patternConfig: { style: 'starfield', starCount: 150, seed: 55 },
+            opacity: 0.7,
+            blendMode: 'screen',
+            filters: { blur: 0, brightness: 1, contrast: 1, hueRotate: 0 },
+          },
+          {
+            id: 'preset-alien-3',
+            patternType: 'celestial',
+            patternConfig: { style: 'planet', size: 0.35, x: 0.5, y: 0.4, hasRings: true,
+              hasGlow: true, seed: 42 },
+            opacity: 1,
+            blendMode: 'source-over',
+            filters: { blur: 0, brightness: 1, contrast: 1, hueRotate: 0 },
+          },
+        ],
+      };
+    },
+  },
+
+  // 16. Desert Night → gradient + landscape dunes + celestial starfield.
+  {
+    name: 'Desert Night',
+    description: 'Rolling sand dunes under a star-filled night sky.',
+    createConfig() {
+      return {
+        version: 1,
+        resolution: { width: 1920, height: 1080 },
+        palette: {
+          base: { h: 35, s: 50, l: 30 },
+          harmony: 'split-complementary',
+          colors: [
+            { h: 35, s: 50, l: 30 },
+            { h: 185, s: 40, l: 15 },
+            { h: 245, s: 40, l: 15 },
+          ],
+        },
+        layers: [
+          {
+            id: 'preset-desertnight-1',
+            patternType: 'gradient',
+            patternConfig: { type: 'linear', angle: 180, cx: 0.5, cy: 0.5 },
+            opacity: 1,
+            blendMode: 'source-over',
+            filters: { blur: 0, brightness: 1, contrast: 1, hueRotate: 0 },
+          },
+          {
+            id: 'preset-desertnight-2',
+            patternType: 'celestial',
+            patternConfig: { style: 'starfield', starCount: 250, seed: 99 },
+            opacity: 0.8,
+            blendMode: 'screen',
+            filters: { blur: 0, brightness: 1, contrast: 1, hueRotate: 0 },
+          },
+          {
+            id: 'preset-desertnight-3',
+            patternType: 'landscape',
+            patternConfig: { style: 'dunes', layers: 3, jaggedness: 0.2, heightMin: 0.1,
+              heightMax: 0.35, horizon: 0.7, seed: 64 },
+            opacity: 1,
+            blendMode: 'source-over',
+            filters: { blur: 0, brightness: 1, contrast: 1, hueRotate: 0 },
+          },
+        ],
+      };
+    },
+  },
 ];
 
 /**

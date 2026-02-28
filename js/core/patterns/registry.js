@@ -13,6 +13,8 @@ import * as waves from './waves.js';
 import * as noise from './noise.js';
 import * as particles from './particles.js';
 import * as text from './text.js';
+import * as landscape from './landscape.js';
+import * as celestial from './celestial.js';
 
 const patterns = new Map();
 
@@ -40,3 +42,5 @@ register(waves);
 register(noise);
 register(particles);
 register(text);
+register(landscape);
+register(celestial);

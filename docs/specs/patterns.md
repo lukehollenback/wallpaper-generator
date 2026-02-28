@@ -59,3 +59,37 @@ Every pattern module exports:
 - Defaults: `{ content: 'Hello', fontFamily: 'sans-serif', fontSize: 72, x: 0.5, y: 0.5,
   rotation: 0, align: 'center' }`
 - x, y are fractions of canvas width/height (0 to 1).
+
+### landscape
+- Config: `{ style: 'mountains'|'hills'|'dunes'|'mesa', layers: number, jaggedness: number,
+  heightMin: number, heightMax: number, horizon: number, seed: number }`
+- Defaults: `{ style: 'mountains', layers: 4, jaggedness: 0.5, heightMin: 0.2, heightMax: 0.7,
+  horizon: 0.65, seed: 42 }`
+- Draws layered terrain silhouettes from back to front (painter's algorithm).
+- Each layer uses a palette color cyclically with modified lightness for depth.
+- `jaggedness` → 0 = smooth rolling, 1 = sharp peaks (primarily affects 'mountains').
+- `heightMin`/`heightMax` → peak height as fraction of canvas height (0-1).
+- `horizon` → Y position of the horizon line (0 = top, 1 = bottom).
+- `layers` → number of overlapping silhouette layers (clamped 2-8).
+- Styles:
+  - `mountains` → sharp peaks via midpoint displacement, controlled by `jaggedness`.
+  - `hills` → smooth sine-based undulation with multiple frequencies.
+  - `dunes` → asymmetric gentle Gaussian curves (steeper windward side).
+  - `mesa` → flat tops with steep sigmoid-based sides.
+
+### celestial
+- Config: `{ style: 'planet'|'moon'|'sun'|'starfield', size: number, x: number, y: number,
+  hasRings: boolean, hasGlow: boolean, starCount: number, seed: number }`
+- Defaults: `{ style: 'planet', size: 0.25, x: 0.5, y: 0.3, hasRings: false, hasGlow: true,
+  starCount: 200, seed: 42 }`
+- `size` → diameter relative to canvas min dimension (0.05-0.8).
+- `x`, `y` → position as fractions of canvas width/height (0-1).
+- Styles:
+  - `planet` → filled circle with radial gradient 3D shading. Optional rings via `hasRings`
+    (elliptical bands). Optional atmospheric glow via `hasGlow`.
+  - `moon` → filled circle with muted color. Seeded random craters (clipped to disk).
+    Optional soft white glow via `hasGlow`.
+  - `sun` → filled circle with warm color. Always has a large radial glow. Rays radiate
+    outward at seeded random angles with low opacity.
+  - `starfield` → scatters `starCount` small circles (varying size 0.5-3px) at seeded
+    random positions. Varying brightness/opacity. ~15% of stars are larger (twinkling).
