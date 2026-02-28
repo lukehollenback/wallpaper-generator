@@ -2,30 +2,26 @@
  * Icons Module
  *
  * Provides a thin wrapper around the Lucide icon library (loaded globally via CDN).
- * Used by UI modules to create consistent SVG icons programmatically.
+ * Uses the data-lucide attribute approach exclusively, which is the most reliable
+ * API across Lucide UMD versions. Call refreshIcons() after adding new elements.
  */
 
 /**
- * Create a Lucide icon SVG element.
+ * Create an <i> element with data-lucide attribute for deferred SVG rendering.
+ * Must call refreshIcons() after the element is added to the DOM.
  * @param {string} name - The Lucide icon name (e.g. 'trash-2', 'copy', 'chevron-down').
- * @param {object} [attrs={}] - Optional attributes (width, height, class, etc.).
- * @returns {HTMLElement} The SVG element.
+ * @param {object} [attrs={}] - Optional attributes (width, height, etc.).
+ * @returns {HTMLElement} The <i> element.
  */
 export function icon(name, attrs = {}) {
   const defaults = { width: 16, height: 16, 'stroke-width': 2 };
   const merged = { ...defaults, ...attrs };
 
-  // Use Lucide's global createElement if available.
-  if (window.lucide && window.lucide.createElement) {
-    const iconData = window.lucide.icons[name];
-    if (iconData) {
-      return window.lucide.createElement(iconData, merged);
-    }
-  }
-
-  // Fallback: create an <i> element with data-lucide for deferred rendering.
   const el = document.createElement('i');
   el.dataset.lucide = name;
+  el.style.display = 'inline-flex';
+  el.style.width = merged.width + 'px';
+  el.style.height = merged.height + 'px';
   for (const [key, value] of Object.entries(merged)) {
     el.setAttribute(key, value);
   }

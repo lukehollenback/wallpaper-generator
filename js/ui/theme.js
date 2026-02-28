@@ -44,23 +44,19 @@ export function getCurrentTheme() {
 
 /**
  * Update the toggle button icon and aria-label to reflect the current theme.
- * Uses Lucide icons (sun/moon) when available, falls back to emoji.
+ * Uses Lucide data-lucide attributes rendered by createIcons().
  */
 function updateToggleButton() {
   const btn = document.getElementById('theme-toggle');
   if (!btn) return;
   const isDark = getCurrentTheme() === 'dark';
 
-  // Use Lucide icons if loaded.
-  if (window.lucide && window.lucide.icons) {
-    const iconName = isDark ? 'sun' : 'moon';
-    const iconData = window.lucide.icons[iconName];
-    if (iconData) {
-      btn.innerHTML = '';
-      btn.appendChild(window.lucide.createElement(iconData, { width: 20, height: 20 }));
-    }
-  } else {
-    btn.textContent = isDark ? '\u2600\uFE0F' : '\uD83C\uDF19';
+  const iconName = isDark ? 'sun' : 'moon';
+  btn.innerHTML = `<i data-lucide="${iconName}" width="20" height="20"></i>`;
+
+  // Render the icon SVG via Lucide.
+  if (window.lucide && window.lucide.createIcons) {
+    window.lucide.createIcons();
   }
 
   btn.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');

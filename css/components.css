@@ -284,13 +284,13 @@
 .layer-row {
   display: flex;
   align-items: center;
-  gap: var(--space-sm);
-  padding: var(--space-sm) var(--space-md);
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-sm);
   background: var(--bg-panel);
   border-radius: var(--radius-sm);
   box-shadow: var(--shadow-sm);
   transition: all var(--transition-fast);
-  cursor: grab;
+  overflow: hidden;
 }
 
 .layer-row:hover {
@@ -320,12 +320,15 @@
 .layer-row .layer-opacity-group {
   display: flex;
   align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
+  gap: 4px;
+  flex-shrink: 1;
+  min-width: 0;
 }
 
 .layer-row .layer-opacity-group .neu-range {
-  width: 56px;
+  width: 48px;
+  min-width: 32px;
+  flex-shrink: 1;
 }
 
 .layer-row .layer-opacity-label {
@@ -338,8 +341,9 @@
 
 .layer-row .layer-actions {
   display: flex;
-  gap: var(--space-xs);
+  gap: 2px;
   flex-shrink: 0;
+  margin-left: auto;
 }
 
 .layer-config {

@@ -148,11 +148,7 @@ function createLayerRow(layer, state, onChange) {
   opacityGroup.appendChild(opacitySlider);
   opacityGroup.appendChild(opacityLabel);
 
-  // Spacer to push actions to the right.
-  const spacer = document.createElement('div');
-  spacer.style.flex = '1';
-
-  // Actions container (far-right).
+  // Actions container (pushed to far-right via margin-left: auto in CSS).
   const actions = document.createElement('div');
   actions.className = 'layer-actions';
 
@@ -202,7 +198,6 @@ function createLayerRow(layer, state, onChange) {
   row.appendChild(handle);
   row.appendChild(typeSelect);
   row.appendChild(opacityGroup);
-  row.appendChild(spacer);
   row.appendChild(actions);
 
   return row;

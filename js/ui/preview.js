@@ -119,7 +119,8 @@ function layerHasXY(layer) {
 
 /**
  * Find the topmost layer that has x/y config and whose position is near
- * the given normalized coordinates (within a hit radius).
+ * the given normalized coordinates. Hit radius is based on the layer's
+ * visual size when available, with a generous minimum.
  */
 function findDraggableLayer(state, normX, normY) {
   // Search from top (last) to bottom (first) to hit the topmost layer.
@@ -133,8 +134,9 @@ function findDraggableLayer(state, normX, normY) {
     const lx = config.x;
     const ly = config.y;
 
-    // Hit radius in normalized coordinates (10% of canvas dimension).
-    const hitRadius = 0.1;
+    // Use the layer's size for hit testing when available (celestial).
+    // Fall back to a generous 15% radius for text and other patterns.
+    const hitRadius = config.size !== undefined ? Math.max(config.size * 0.6, 0.08) : 0.15;
     const dx = normX - lx;
     const dy = normY - ly;
     if (Math.sqrt(dx * dx + dy * dy) <= hitRadius) {
@@ -203,19 +205,89 @@ function initCanvasDrag(state, onChange) {
     }
   });
 
-  // Show grab cursor when hovering over a draggable layer.
+  // Track hover state for crosshair overlay.
+  let hoveredLayer = null;
+
   canvas.addEventListener('mousemove', (e) => {
-    if (canvasDrag) return;
+    if (canvasDrag) {
+      hoveredLayer = null;
+      return;
+    }
     const norm = pointerToNormalized(e, canvas);
     const hit = findDraggableLayer(state, norm.x, norm.y);
     canvas.style.cursor = hit ? 'grab' : '';
+
+    // Draw crosshair overlay when hovering over a draggable layer.
+    if (hit !== hoveredLayer) {
+      hoveredLayer = hit;
+      // Re-render to either draw or clear the crosshair.
+      doRender(state);
+      if (hit) {
+        drawDragIndicator(canvas, hit);
+      }
+    }
   });
+
+  canvas.addEventListener('mouseleave', () => {
+    if (hoveredLayer) {
+      hoveredLayer = null;
+      doRender(state);
+    }
+  });
+}
+
+/**
+ * Draw a subtle crosshair and ring indicator at the layer's x/y position
+ * to show it's draggable.
+ */
+function drawDragIndicator(canvas, layer) {
+  const ctx = canvas.getContext('2d');
+  const pattern = registry.get(layer.patternType);
+  const defaults = pattern.defaultConfig();
+  const config = { ...defaults, ...layer.patternConfig };
+  const cx = config.x * canvas.width;
+  const cy = config.y * canvas.height;
+  const radius = 12;
+
+  ctx.save();
+  ctx.globalAlpha = 0.7;
+  ctx.strokeStyle = '#ffffff';
+  ctx.lineWidth = 1.5;
+  ctx.setLineDash([4, 3]);
+
+  // Dashed ring.
+  ctx.beginPath();
+  ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+  ctx.stroke();
+
+  // Crosshair lines.
+  ctx.setLineDash([]);
+  ctx.beginPath();
+  ctx.moveTo(cx - radius - 4, cy);
+  ctx.lineTo(cx - 4, cy);
+  ctx.moveTo(cx + 4, cy);
+  ctx.lineTo(cx + radius + 4, cy);
+  ctx.moveTo(cx, cy - radius - 4);
+  ctx.lineTo(cx, cy - 4);
+  ctx.moveTo(cx, cy + 4);
+  ctx.lineTo(cx, cy + radius + 4);
+  ctx.stroke();
+
+  // Dark shadow for contrast on light backgrounds.
+  ctx.globalAlpha = 0.3;
+  ctx.strokeStyle = '#000000';
+  ctx.lineWidth = 3;
+  ctx.setLineDash([4, 3]);
+  ctx.beginPath();
+  ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+  ctx.stroke();
+
+  ctx.restore();
 }
 
 function updateCanvasCursor(state) {
   const canvas = document.getElementById('preview-canvas');
   if (!canvas || canvasDrag) return;
-  // If any layer has x/y, the canvas is potentially interactive.
   const hasInteractive = state.layers.some(layerHasXY);
   if (!hasInteractive) {
     canvas.style.cursor = '';
