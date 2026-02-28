@@ -15,6 +15,7 @@ import * as particles from './particles.js';
 import * as text from './text.js';
 import * as landscape from './landscape.js';
 import * as celestial from './celestial.js';
+import * as lowpoly from './lowpoly.js';
 
 const patterns = new Map();
 
@@ -44,3 +45,4 @@ register(particles);
 register(text);
 register(landscape);
 register(celestial);
+register(lowpoly);

@@ -680,7 +680,79 @@ export const presets = [
     },
   },
 
-  // 16. Desert Night → gradient + landscape dunes + celestial starfield.
+  // 16. Crystal Facets → low-poly triangles with warm palette.
+  {
+    name: 'Crystal Facets',
+    description: 'Faceted low-poly triangles with warm tones and directional light shading.',
+    createConfig() {
+      return {
+        version: 1,
+        resolution: { width: 1920, height: 1080 },
+        palette: {
+          base: { h: 25, s: 70, l: 50 },
+          harmony: 'analogous',
+          colors: [
+            { h: 10, s: 75, l: 45 },
+            { h: 25, s: 70, l: 50 },
+            { h: 40, s: 65, l: 55 },
+          ],
+        },
+        layers: [
+          {
+            id: 'preset-crystal-1',
+            patternType: 'lowpoly',
+            patternConfig: { cellSize: 60, jitter: 0.8, lightAngle: 135,
+              lightIntensity: 0.7, contrast: 0.6, seed: 42 },
+            opacity: 1,
+            blendMode: 'source-over',
+            filters: { blur: 0, brightness: 1, contrast: 1, hueRotate: 0 },
+          },
+        ],
+      };
+    },
+  },
+
+  // 17. Jewel Mountains → landscape with low-poly fill over a gradient.
+  {
+    name: 'Jewel Mountains',
+    description: 'Mountain silhouettes filled with faceted low-poly triangles over a sunset sky.',
+    createConfig() {
+      return {
+        version: 1,
+        resolution: { width: 1920, height: 1080 },
+        palette: {
+          base: { h: 270, s: 60, l: 40 },
+          harmony: 'analogous',
+          colors: [
+            { h: 250, s: 55, l: 35 },
+            { h: 270, s: 60, l: 40 },
+            { h: 290, s: 65, l: 50 },
+          ],
+        },
+        layers: [
+          {
+            id: 'preset-jewelmtn-1',
+            patternType: 'gradient',
+            patternConfig: { type: 'linear', angle: 180, x: 0.5, y: 0.5 },
+            opacity: 1,
+            blendMode: 'source-over',
+            filters: { blur: 0, brightness: 1, contrast: 1, hueRotate: 0 },
+          },
+          {
+            id: 'preset-jewelmtn-2',
+            patternType: 'landscape',
+            patternConfig: { style: 'mountains', layers: 4, jaggedness: 0.6, heightMin: 0.2,
+              heightMax: 0.6, horizon: 0.6, fill: 'lowpoly', seed: 42 },
+            opacity: 1,
+            blendMode: 'source-over',
+            filters: { blur: 0, brightness: 1, contrast: 1, hueRotate: 0 },
+          },
+        ],
+      };
+    },
+  },
+
+  // 18. Desert Night → gradient + landscape dunes + celestial starfield.
   {
     name: 'Desert Night',
     description: 'Rolling sand dunes under a star-filled night sky.',

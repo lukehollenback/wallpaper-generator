@@ -9,6 +9,12 @@
  */
 
 import { hslToCSS } from '../color-engine.js';
+import {
+  mulberry32 as createPRNG,
+  generateJitteredGrid,
+  triangulate,
+  renderTriangles,
+} from './lowpoly-utils.js';
 
 export const name = 'landscape';
 
@@ -20,6 +26,7 @@ export function defaultConfig() {
     heightMin: 0.2,
     heightMax: 0.7,
     horizon: 0.65,
+    fill: 'solid',
     seed: 42,
   };
 }
@@ -211,7 +218,7 @@ export function draw(ctx, width, height, colors, config) {
       l: Math.min(baseColor.l + lightnessShift, 95),
     };
 
-    // Draw the filled silhouette path.
+    // Build the silhouette path.
     ctx.beginPath();
     ctx.moveTo(0, height);
     for (const point of profile) {
@@ -220,7 +227,30 @@ export function draw(ctx, width, height, colors, config) {
     ctx.lineTo(width, height);
     ctx.closePath();
 
-    ctx.fillStyle = hslToCSS(layerColor);
-    ctx.fill();
+    if (cfg.fill === 'lowpoly') {
+      // Clip to the silhouette, then render low-poly triangles inside.
+      ctx.save();
+      ctx.clip();
+      const minY = Math.min(...profile.map((p) => p.y));
+      const regionHeight = height - minY;
+      const cellSize = Math.max(20, regionHeight / 6);
+      const lpRand = createPRNG(cfg.seed + i * 1000);
+      const pts = generateJitteredGrid(width, regionHeight, cellSize, 0.8, lpRand);
+      // Offset points to the region's Y origin.
+      for (const pt of pts) {
+        pt.y += minY;
+      }
+      const tris = triangulate(pts);
+      const layerColors = [
+        layerColor,
+        { h: layerColor.h, s: layerColor.s, l: Math.min(layerColor.l + 8, 100) },
+        { h: layerColor.h, s: layerColor.s, l: Math.max(layerColor.l - 8, 0) },
+      ];
+      renderTriangles(ctx, pts, tris, layerColors, 135, 0.7, 0.6, lpRand);
+      ctx.restore();
+    } else {
+      ctx.fillStyle = hslToCSS(layerColor);
+      ctx.fill();
+    }
   }
 }
