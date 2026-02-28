@@ -537,3 +537,117 @@
 .theme-toggle:hover {
   background: var(--bg-panel);
 }
+
+/* ========= Responsive: Tablet ========= */
+@media (max-width: 1024px) {
+  .app-layout {
+    grid-template-columns: 320px 1fr;
+  }
+
+  .controls-panel {
+    max-height: calc(100vh - 120px);
+  }
+}
+
+/* ========= Responsive: Mobile ========= */
+@media (max-width: 768px) {
+  .app-layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto 1fr auto;
+    gap: var(--space-sm);
+    padding: var(--space-sm);
+  }
+
+  .app-header {
+    padding: var(--space-xs) var(--space-sm);
+  }
+
+  .app-header h1 {
+    font-size: 1.25rem;
+  }
+
+  .controls-panel {
+    max-height: none;
+    order: 2;
+  }
+
+  .preview-panel {
+    order: 1;
+  }
+
+  .glass-panel {
+    padding: var(--space-md);
+  }
+
+  .preview-container {
+    min-height: 200px;
+  }
+
+  .export-bar {
+    flex-wrap: wrap;
+  }
+
+  .export-bar .neu-btn {
+    flex: 1;
+    min-width: 0;
+    font-size: 0.75rem;
+    padding: var(--space-xs) var(--space-sm);
+  }
+
+  /* Make touch targets larger. */
+  .neu-btn {
+    min-height: 44px;
+  }
+
+  .neu-btn--sm {
+    min-height: 38px;
+  }
+
+  .color-swatch {
+    width: 44px;
+    height: 44px;
+  }
+
+  .layer-row {
+    padding: var(--space-sm);
+  }
+
+  .presets-grid {
+    grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+  }
+
+  /* Stack preview controls vertically. */
+  .preview-panel > .flex-between {
+    flex-direction: column;
+    gap: var(--space-sm);
+    align-items: stretch;
+  }
+
+  .preview-mode-toggle {
+    align-self: center;
+  }
+
+  .export-bar {
+    justify-content: center;
+  }
+}
+
+/* ========= Responsive: Small Mobile ========= */
+@media (max-width: 380px) {
+  .app-layout {
+    padding: var(--space-xs);
+  }
+
+  .glass-panel {
+    padding: var(--space-sm);
+    border-radius: var(--radius-sm);
+  }
+
+  h1 {
+    font-size: 1.1rem;
+  }
+
+  .presets-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
