@@ -11,7 +11,7 @@ import { hslToCSS } from '../color-engine.js';
 export const name = 'gradient';
 
 export function defaultConfig() {
-  return { type: 'linear', angle: 135, cx: 0.5, cy: 0.5 };
+  return { type: 'linear', angle: 135, x: 0.5, y: 0.5 };
 }
 
 export function draw(ctx, width, height, colors, config) {
@@ -24,20 +24,20 @@ export function draw(ctx, width, height, colors, config) {
     const cos = Math.cos(rad);
     const sin = Math.sin(rad);
     const halfDiag = Math.sqrt(width * width + height * height) / 2;
-    const cx = width / 2;
-    const cy = height / 2;
+    const cx = cfg.x * width;
+    const cy = cfg.y * height;
     gradient = ctx.createLinearGradient(
       cx - cos * halfDiag, cy - sin * halfDiag,
       cx + cos * halfDiag, cy + sin * halfDiag,
     );
   } else if (cfg.type === 'radial') {
-    const cxPx = cfg.cx * width;
-    const cyPx = cfg.cy * height;
+    const cxPx = cfg.x * width;
+    const cyPx = cfg.y * height;
     const radius = Math.max(width, height) * 0.7;
     gradient = ctx.createRadialGradient(cxPx, cyPx, 0, cxPx, cyPx, radius);
   } else if (cfg.type === 'conic') {
-    const cxPx = cfg.cx * width;
-    const cyPx = cfg.cy * height;
+    const cxPx = cfg.x * width;
+    const cyPx = cfg.y * height;
     gradient = ctx.createConicGradient((cfg.angle * Math.PI) / 180, cxPx, cyPx);
   }
 

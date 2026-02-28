@@ -18,6 +18,9 @@ export function defaultConfig() {
     maxSize: 8,
     connectionDistance: 100,
     style: 'dots',
+    x: 0.5,
+    y: 0.5,
+    spread: 1.0,
     seed: 42,
   };
 }
@@ -39,11 +42,16 @@ export function draw(ctx, width, height, colors, config) {
   const cfg = { ...defaultConfig(), ...config };
   const rand = mulberry32(cfg.seed);
 
-  // Generate particle data.
+  // Generate particle data. Particles cluster around (x,y) with spread radius.
+  const centerX = cfg.x * width;
+  const centerY = cfg.y * height;
+  const spreadX = (cfg.spread * width) / 2;
+  const spreadY = (cfg.spread * height) / 2;
+
   const particles = [];
   for (let i = 0; i < cfg.count; i++) {
-    const x = rand() * width;
-    const y = rand() * height;
+    const x = centerX + (rand() * 2 - 1) * spreadX;
+    const y = centerY + (rand() * 2 - 1) * spreadY;
     const size =
       cfg.style === 'bokeh'
         ? cfg.minSize + rand() * (cfg.maxSize * 3 - cfg.minSize)

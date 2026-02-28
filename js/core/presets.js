@@ -39,7 +39,7 @@ export const presets = [
           {
             id: 'preset-sunset-1',
             patternType: 'gradient',
-            patternConfig: { type: 'linear', angle: 160, cx: 0.5, cy: 0.5 },
+            patternConfig: { type: 'linear', angle: 160, x: 0.5, y: 0.5 },
             opacity: 1,
             blendMode: 'source-over',
             filters: { blur: 0, brightness: 1, contrast: 1, hueRotate: 0 },
@@ -47,7 +47,7 @@ export const presets = [
           {
             id: 'preset-sunset-2',
             patternType: 'waves',
-            patternConfig: { count: 6, amplitude: 0.12, frequency: 3, phase: 0, thickness: 2 },
+            patternConfig: { count: 6, amplitude: 0.12, frequeny: 3, phase: 0, thickness: 2 },
             opacity: 0.4,
             blendMode: 'soft-light',
             filters: { blur: 0, brightness: 1, contrast: 1, hueRotate: 0 },
@@ -78,7 +78,7 @@ export const presets = [
           {
             id: 'preset-ocean-1',
             patternType: 'gradient',
-            patternConfig: { type: 'radial', angle: 0, cx: 0.5, cy: 0.6 },
+            patternConfig: { type: 'radial', angle: 0, x: 0.5, y: 0.6 },
             opacity: 1,
             blendMode: 'source-over',
             filters: { blur: 0, brightness: 1, contrast: 1, hueRotate: 0 },
@@ -125,7 +125,7 @@ export const presets = [
           {
             id: 'preset-neon-1',
             patternType: 'gradient',
-            patternConfig: { type: 'conic', angle: 0, cx: 0.5, cy: 0.5 },
+            patternConfig: { type: 'conic', angle: 0, x: 0.5, y: 0.5 },
             opacity: 1,
             blendMode: 'source-over',
             filters: { blur: 0, brightness: 1, contrast: 1, hueRotate: 0 },
@@ -165,7 +165,7 @@ export const presets = [
           {
             id: 'preset-forest-1',
             patternType: 'gradient',
-            patternConfig: { type: 'linear', angle: 180, cx: 0.5, cy: 0.5 },
+            patternConfig: { type: 'linear', angle: 180, x: 0.5, y: 0.5 },
             opacity: 1,
             blendMode: 'source-over',
             filters: { blur: 0, brightness: 1, contrast: 1, hueRotate: 0 },
@@ -213,7 +213,7 @@ export const presets = [
           {
             id: 'preset-minimal-1',
             patternType: 'gradient',
-            patternConfig: { type: 'linear', angle: 90, cx: 0.5, cy: 0.5 },
+            patternConfig: { type: 'linear', angle: 90, x: 0.5, y: 0.5 },
             opacity: 1,
             blendMode: 'source-over',
             filters: { blur: 0, brightness: 1, contrast: 1, hueRotate: 0 },
@@ -253,7 +253,7 @@ export const presets = [
           {
             id: 'preset-constellation-1',
             patternType: 'gradient',
-            patternConfig: { type: 'radial', angle: 0, cx: 0.5, cy: 0.4 },
+            patternConfig: { type: 'radial', angle: 0, x: 0.5, y: 0.4 },
             opacity: 1,
             blendMode: 'source-over',
             filters: { blur: 0, brightness: 1, contrast: 1, hueRotate: 0 },
@@ -293,7 +293,7 @@ export const presets = [
           {
             id: 'preset-geoflow-1',
             patternType: 'gradient',
-            patternConfig: { type: 'linear', angle: 45, cx: 0.5, cy: 0.5 },
+            patternConfig: { type: 'linear', angle: 45, x: 0.5, y: 0.5 },
             opacity: 1,
             blendMode: 'source-over',
             filters: { blur: 0, brightness: 1, contrast: 1, hueRotate: 0 },
@@ -310,7 +310,7 @@ export const presets = [
           {
             id: 'preset-geoflow-3',
             patternType: 'waves',
-            patternConfig: { count: 4, amplitude: 0.08, frequency: 2, phase: 1, thickness: 2 },
+            patternConfig: { count: 4, amplitude: 0.08, frequeny: 2, phase: 1, thickness: 2 },
             opacity: 0.3,
             blendMode: 'soft-light',
             filters: { blur: 0, brightness: 1, contrast: 1, hueRotate: 0 },
@@ -349,7 +349,7 @@ export const presets = [
           {
             id: 'preset-warmabs-2',
             patternType: 'gradient',
-            patternConfig: { type: 'linear', angle: 135, cx: 0.5, cy: 0.5 },
+            patternConfig: { type: 'linear', angle: 135, x: 0.5, y: 0.5 },
             opacity: 0.6,
             blendMode: 'overlay',
             filters: { blur: 0, brightness: 1, contrast: 1.1, hueRotate: 0 },
@@ -380,7 +380,7 @@ export const presets = [
           {
             id: 'preset-breeze-1',
             patternType: 'gradient',
-            patternConfig: { type: 'linear', angle: 0, cx: 0.5, cy: 0.5 },
+            patternConfig: { type: 'linear', angle: 0, x: 0.5, y: 0.5 },
             opacity: 1,
             blendMode: 'source-over',
             filters: { blur: 0, brightness: 1, contrast: 1, hueRotate: 0 },
@@ -388,7 +388,7 @@ export const presets = [
           {
             id: 'preset-breeze-2',
             patternType: 'waves',
-            patternConfig: { count: 8, amplitude: 0.06, frequency: 4, phase: 0.5, thickness: 1.5 },
+            patternConfig: { count: 8, amplitude: 0.06, frequeny: 4, phase: 0.5, thickness: 1.5 },
             opacity: 0.35,
             blendMode: 'soft-light',
             filters: { blur: 0, brightness: 1, contrast: 1, hueRotate: 0 },
@@ -428,7 +428,7 @@ export const presets = [
           {
             id: 'preset-blocks-1',
             patternType: 'gradient',
-            patternConfig: { type: 'linear', angle: 135, cx: 0.5, cy: 0.5 },
+            patternConfig: { type: 'linear', angle: 135, x: 0.5, y: 0.5 },
             opacity: 1,
             blendMode: 'source-over',
             filters: { blur: 0, brightness: 1, contrast: 1, hueRotate: 0 },
@@ -467,7 +467,7 @@ export const presets = [
           {
             id: 'preset-aurora-1',
             patternType: 'gradient',
-            patternConfig: { type: 'linear', angle: 0, cx: 0.5, cy: 0.5 },
+            patternConfig: { type: 'linear', angle: 0, x: 0.5, y: 0.5 },
             opacity: 1,
             blendMode: 'source-over',
             filters: { blur: 0, brightness: 0.9, contrast: 1, hueRotate: 0 },
@@ -475,7 +475,7 @@ export const presets = [
           {
             id: 'preset-aurora-2',
             patternType: 'waves',
-            patternConfig: { count: 10, amplitude: 0.18, frequency: 1.5, phase: 0, thickness: 4 },
+            patternConfig: { count: 10, amplitude: 0.18, frequeny: 1.5, phase: 0, thickness: 4 },
             opacity: 0.45,
             blendMode: 'screen',
             filters: { blur: 3, brightness: 1.1, contrast: 1, hueRotate: 0 },
@@ -515,7 +515,7 @@ export const presets = [
           {
             id: 'preset-candy-1',
             patternType: 'gradient',
-            patternConfig: { type: 'radial', angle: 0, cx: 0.5, cy: 0.5 },
+            patternConfig: { type: 'radial', angle: 0, x: 0.5, y: 0.5 },
             opacity: 1,
             blendMode: 'source-over',
             filters: { blur: 0, brightness: 1, contrast: 1, hueRotate: 0 },
@@ -555,7 +555,7 @@ export const presets = [
           {
             id: 'preset-mtsunset-1',
             patternType: 'gradient',
-            patternConfig: { type: 'linear', angle: 180, cx: 0.5, cy: 0.5 },
+            patternConfig: { type: 'linear', angle: 180, x: 0.5, y: 0.5 },
             opacity: 1,
             blendMode: 'source-over',
             filters: { blur: 0, brightness: 1, contrast: 1, hueRotate: 0 },
@@ -604,7 +604,7 @@ export const presets = [
           {
             id: 'preset-moonpeak-1',
             patternType: 'gradient',
-            patternConfig: { type: 'linear', angle: 180, cx: 0.5, cy: 0.5 },
+            patternConfig: { type: 'linear', angle: 180, x: 0.5, y: 0.5 },
             opacity: 1,
             blendMode: 'source-over',
             filters: { blur: 0, brightness: 1, contrast: 1, hueRotate: 0 },
@@ -701,7 +701,7 @@ export const presets = [
           {
             id: 'preset-desertnight-1',
             patternType: 'gradient',
-            patternConfig: { type: 'linear', angle: 180, cx: 0.5, cy: 0.5 },
+            patternConfig: { type: 'linear', angle: 180, x: 0.5, y: 0.5 },
             opacity: 1,
             blendMode: 'source-over',
             filters: { blur: 0, brightness: 1, contrast: 1, hueRotate: 0 },

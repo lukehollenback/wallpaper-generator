@@ -131,7 +131,7 @@ describe('renderer', () => {
       const ctx = createMockCtx();
       const registry = createMockRegistry();
       const colors = [{ h: 120, s: 80, l: 50 }];
-      const patternConfig = { type: 'radial', cx: 0.3, cy: 0.7 };
+      const patternConfig = { type: 'radial', x: 0.3, y: 0.7 };
       const layers = [
         {
           id: '1', patternType: 'gradient', patternConfig,
