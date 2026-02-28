@@ -17,6 +17,7 @@ import {
   VALID_BLEND_MODES,
 } from '../core/layers.js';
 import * as registry from '../core/patterns/registry.js';
+import { icon, refreshIcons } from './icons.js';
 
 // Track which layers are expanded.
 const expandedSet = new Set();
@@ -73,6 +74,9 @@ export function renderLayers(state, onChange) {
 
     container.appendChild(wrapper);
   });
+
+  // Refresh any Lucide icons that were created as data-lucide elements.
+  refreshIcons();
 }
 
 // ---------------------------------------------------------------------------
@@ -88,7 +92,7 @@ function createLayerRow(layer, state, onChange) {
   // Drag handle.
   const handle = document.createElement('span');
   handle.className = 'drag-handle';
-  handle.textContent = '\u2630';
+  handle.appendChild(icon('grip-vertical', { width: 14, height: 14 }));
 
   // Pattern type selector.
   const typeSelect = document.createElement('select');
@@ -96,10 +100,10 @@ function createLayerRow(layer, state, onChange) {
   typeSelect.style.width = 'auto';
   typeSelect.style.flex = '0 0 auto';
   typeSelect.style.paddingRight = '24px';
-  registry.list().forEach((name) => {
+  registry.list().forEach((n) => {
     const opt = document.createElement('option');
-    opt.value = name;
-    opt.textContent = name;
+    opt.value = n;
+    opt.textContent = n;
     typeSelect.appendChild(opt);
   });
   typeSelect.value = layer.patternType;
@@ -114,12 +118,18 @@ function createLayerRow(layer, state, onChange) {
     onChange();
   });
 
-  // Layer name label.
-  const nameEl = document.createElement('span');
-  nameEl.className = 'layer-name';
-  nameEl.textContent = layer.patternType;
+  // Prevent select from triggering drag.
+  typeSelect.addEventListener('mousedown', (e) => e.stopPropagation());
+  typeSelect.addEventListener('pointerdown', (e) => e.stopPropagation());
 
-  // Opacity slider.
+  // Opacity control group (label + slider).
+  const opacityGroup = document.createElement('div');
+  opacityGroup.className = 'layer-opacity-group';
+
+  const opacityLabel = document.createElement('span');
+  opacityLabel.className = 'layer-opacity-label';
+  opacityLabel.textContent = `${Math.round(layer.opacity * 100)}%`;
+
   const opacitySlider = document.createElement('input');
   opacitySlider.type = 'range';
   opacitySlider.className = 'neu-range';
@@ -127,11 +137,10 @@ function createLayerRow(layer, state, onChange) {
   opacitySlider.max = '1';
   opacitySlider.step = '0.01';
   opacitySlider.value = layer.opacity;
-  opacitySlider.style.width = '60px';
-  opacitySlider.title = `Opacity: ${layer.opacity}`;
+  opacitySlider.title = 'Opacity';
   opacitySlider.addEventListener('input', (e) => {
     const val = parseFloat(e.target.value);
-    opacitySlider.title = `Opacity: ${val.toFixed(2)}`;
+    opacityLabel.textContent = `${Math.round(val * 100)}%`;
     state.layers = updateLayer(state.layers, layer.id, { opacity: val });
     onChange();
   });
@@ -144,15 +153,24 @@ function createLayerRow(layer, state, onChange) {
     e.preventDefault();
   });
 
-  // Actions container.
+  opacityGroup.appendChild(opacitySlider);
+  opacityGroup.appendChild(opacityLabel);
+
+  // Spacer to push actions to the right.
+  const spacer = document.createElement('div');
+  spacer.style.flex = '1';
+
+  // Actions container (far-right).
   const actions = document.createElement('div');
   actions.className = 'layer-actions';
 
   // Expand/collapse button.
   const expandBtn = document.createElement('button');
   expandBtn.className = 'neu-btn neu-btn--sm';
-  expandBtn.textContent = expandedSet.has(layer.id) ? '\u25B2' : '\u25BC';
   expandBtn.title = 'Toggle config';
+  expandBtn.appendChild(
+    icon(expandedSet.has(layer.id) ? 'chevron-up' : 'chevron-down', { width: 14, height: 14 })
+  );
   expandBtn.addEventListener('click', () => {
     if (expandedSet.has(layer.id)) {
       expandedSet.delete(layer.id);
@@ -165,19 +183,19 @@ function createLayerRow(layer, state, onChange) {
   // Duplicate button.
   const dupBtn = document.createElement('button');
   dupBtn.className = 'neu-btn neu-btn--sm';
-  dupBtn.textContent = '\u2398';
   dupBtn.title = 'Duplicate layer';
+  dupBtn.appendChild(icon('copy', { width: 14, height: 14 }));
   dupBtn.addEventListener('click', () => {
     state.layers = duplicateLayer(state.layers, layer.id);
     renderLayers(state, onChange);
     onChange();
   });
 
-  // Delete button.
+  // Delete button (trash can).
   const delBtn = document.createElement('button');
   delBtn.className = 'neu-btn neu-btn--sm neu-btn--danger';
-  delBtn.textContent = '\u2715';
   delBtn.title = 'Delete layer';
+  delBtn.appendChild(icon('trash-2', { width: 14, height: 14 }));
   delBtn.addEventListener('click', () => {
     expandedSet.delete(layer.id);
     state.layers = removeLayer(state.layers, layer.id);
@@ -191,7 +209,8 @@ function createLayerRow(layer, state, onChange) {
 
   row.appendChild(handle);
   row.appendChild(typeSelect);
-  row.appendChild(opacitySlider);
+  row.appendChild(opacityGroup);
+  row.appendChild(spacer);
   row.appendChild(actions);
 
   // Drag-and-drop.

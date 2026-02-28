@@ -11,6 +11,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
 
+  <!-- Icons. -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+
   <!-- Styles. -->
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/base.css">
@@ -21,7 +24,7 @@
     <!-- Header. -->
     <header class="app-header">
       <h1>
-        <span class="logo-icon">&#9648;</span>
+        <span class="logo-icon"><i data-lucide="image" style="width:18px;height:18px;"></i></span>
         Wallpaper Generator
       </h1>
       <div class="flex-row">
@@ -70,7 +73,7 @@
       <section class="control-section">
         <div class="flex-between">
           <h3>Color Palette</h3>
-          <button id="randomize-color" class="neu-btn neu-btn--sm" title="Random base color">&#x1f3b2;</button>
+          <button id="randomize-color" class="neu-btn neu-btn--sm" title="Random base color"><i data-lucide="shuffle"></i></button>
         </div>
         <select id="harmony-select" class="neu-select">
           <option value="complementary">Complementary</option>
@@ -86,7 +89,7 @@
       <section class="control-section">
         <div class="flex-between">
           <h3>Layers</h3>
-          <button id="add-layer" class="neu-btn neu-btn--sm">+ Add</button>
+          <button id="add-layer" class="neu-btn neu-btn--sm"><i data-lucide="plus"></i> Add</button>
         </div>
         <div id="layers-list" class="flex-col"></div>
       </section>
@@ -100,10 +103,10 @@
           <button class="neu-btn" data-mode="light">Light</button>
         </div>
         <div class="export-bar">
-          <button id="download-dark" class="neu-btn neu-btn--sm">&#x2B07; Dark</button>
-          <button id="download-light" class="neu-btn neu-btn--sm">&#x2B07; Light</button>
-          <button id="download-both" class="neu-btn neu-btn--sm neu-btn--primary">&#x2B07; Both</button>
-          <button id="share-link" class="neu-btn neu-btn--sm">&#x1F517; Share</button>
+          <button id="download-dark" class="neu-btn neu-btn--sm"><i data-lucide="download"></i> Dark</button>
+          <button id="download-light" class="neu-btn neu-btn--sm"><i data-lucide="download"></i> Light</button>
+          <button id="download-both" class="neu-btn neu-btn--sm neu-btn--primary"><i data-lucide="download"></i> Both</button>
+          <button id="share-link" class="neu-btn neu-btn--sm"><i data-lucide="link"></i> Share</button>
         </div>
       </div>
       <div class="preview-container" id="preview-container">

@@ -68,6 +68,20 @@
   margin-bottom: var(--space-xs);
 }
 
+/* ========= Lucide Icons ========= */
+.neu-btn i[data-lucide],
+.neu-btn svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.neu-btn--sm i[data-lucide],
+.neu-btn--sm svg {
+  width: 14px;
+  height: 14px;
+}
+
 /* ========= Neumorphic Button ========= */
 .neu-btn {
   font-family: var(--font-body);
@@ -290,13 +304,23 @@
   flex-shrink: 0;
 }
 
-.layer-row .layer-name {
-  flex: 1;
-  font-size: 0.85rem;
-  font-weight: 500;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.layer-row .layer-opacity-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.layer-row .layer-opacity-group .neu-range {
+  width: 56px;
+}
+
+.layer-row .layer-opacity-label {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  min-width: 28px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
 }
 
 .layer-row .layer-actions {

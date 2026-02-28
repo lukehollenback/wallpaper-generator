@@ -11,6 +11,7 @@ import { initControls, renderPalette } from './ui/controls.js';
 import { initLayersPanel, renderLayers } from './ui/layers-panel.js';
 import { initPreview, updatePreview } from './ui/preview.js';
 import { initDownload } from './ui/download.js';
+import { refreshIcons } from './ui/icons.js';
 import { generateHarmony, randomBaseColor } from './core/color-engine.js';
 import { createLayer, createStack } from './core/layers.js';
 import { fromShareURL } from './core/config.js';
@@ -167,3 +168,6 @@ function init() {
 
 // Start the application.
 init();
+
+// Render all static Lucide icons in the HTML after DOM is ready.
+refreshIcons();
