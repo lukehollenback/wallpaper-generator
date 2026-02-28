@@ -214,10 +214,27 @@ export function computeFaceShading(a, b, c, lightAngle, lightIntensity) {
   return dot * lightIntensity;
 }
 
+// --- Color interpolation ---
+
+/**
+ * Linearly interpolate between two HSL colors.
+ */
+function lerpColor(c0, c1, t) {
+  return {
+    h: c0.h + (c1.h - c0.h) * t,
+    s: c0.s + (c1.s - c0.s) * t,
+    l: c0.l + (c1.l - c0.l) * t,
+  };
+}
+
 // --- Rendering ---
 
 /**
  * Render a set of shaded triangles onto a canvas context.
+ *
+ * Colors are assigned by interpolating the palette along the gradient direction
+ * (based on each triangle's centroid position), producing smooth color flow.
+ * Per-face shading from a virtual light then creates the 3D faceted appearance.
  *
  * @param {CanvasRenderingContext2D} ctx
  * @param {Array<{x: number, y: number}>} points
@@ -226,22 +243,52 @@ export function computeFaceShading(a, b, c, lightAngle, lightIntensity) {
  * @param {number} lightAngle → Light angle in degrees.
  * @param {number} lightIntensity → Shading intensity (0-1).
  * @param {number} contrast → How much lightness varies per face (0-1).
- * @param {function} rand → Seeded PRNG for color assignment.
  */
 export function renderTriangles(
-  ctx, points, triangles, colors, lightAngle, lightIntensity, contrast, rand
+  ctx, points, triangles, colors, lightAngle, lightIntensity, contrast
 ) {
   if (!colors.length) return;
+
+  // Compute gradient direction (perpendicular to light for natural color flow).
+  const gradRad = ((lightAngle + 90) * Math.PI) / 180;
+  const gdx = Math.cos(gradRad);
+  const gdy = -Math.sin(gradRad);
+
+  // Project all points to find the range along the gradient axis.
+  let minProj = Infinity;
+  let maxProj = -Infinity;
+  for (const p of points) {
+    const proj = p.x * gdx + p.y * gdy;
+    if (proj < minProj) minProj = proj;
+    if (proj > maxProj) maxProj = proj;
+  }
+  const projRange = maxProj - minProj || 1;
 
   for (const [ai, bi, ci] of triangles) {
     const a = points[ai];
     const b = points[bi];
     const c = points[ci];
 
-    // Pick a base color from the palette.
-    const baseColor = colors[Math.floor(rand() * colors.length)];
+    // Centroid position.
+    const centX = (a.x + b.x + c.x) / 3;
+    const centY = (a.y + b.y + c.y) / 3;
 
-    // Compute shading.
+    // Project centroid onto gradient axis → interpolation factor [0, 1].
+    const proj = centX * gdx + centY * gdy;
+    const t = Math.max(0, Math.min(1, (proj - minProj) / projRange));
+
+    // Interpolate base color from the palette gradient.
+    let baseColor;
+    if (colors.length === 1) {
+      baseColor = colors[0];
+    } else {
+      const idx = t * (colors.length - 1);
+      const lo = Math.floor(idx);
+      const hi = Math.min(lo + 1, colors.length - 1);
+      baseColor = lerpColor(colors[lo], colors[hi], idx - lo);
+    }
+
+    // Compute per-face shading for 3D faceted look.
     const shade = computeFaceShading(a, b, c, lightAngle, lightIntensity);
 
     // Apply shading to lightness: positive shade → lighter, negative → darker.

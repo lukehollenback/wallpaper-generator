@@ -151,6 +151,11 @@ function createLayerRow(layer, state, onChange) {
     onChange();
   });
 
+  const opacityText = document.createElement('span');
+  opacityText.className = 'layer-opacity-text';
+  opacityText.textContent = 'Op';
+
+  opacityGroup.appendChild(opacityText);
   opacityGroup.appendChild(opacitySlider);
   opacityGroup.appendChild(opacityLabel);
 
@@ -160,7 +165,9 @@ function createLayerRow(layer, state, onChange) {
 
   // Expand/collapse button.
   const expandBtn = document.createElement('button');
-  expandBtn.className = 'neu-btn neu-btn--sm';
+  expandBtn.className = expandedSet.has(layer.id)
+    ? 'neu-btn neu-btn--sm neu-btn--pressed'
+    : 'neu-btn neu-btn--sm';
   expandBtn.title = 'Toggle config';
   expandBtn.appendChild(
     icon(expandedSet.has(layer.id) ? 'chevron-up' : 'chevron-down', { width: 14, height: 14 })

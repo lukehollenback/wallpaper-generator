@@ -233,20 +233,17 @@ export function draw(ctx, width, height, colors, config) {
       ctx.clip();
       const minY = Math.min(...profile.map((p) => p.y));
       const regionHeight = height - minY;
-      const cellSize = Math.max(20, regionHeight / 6);
+      // Use consistent cell size based on canvas dimensions for uniform triangles.
+      const cellSize = Math.max(20, Math.min(width, height) / 25);
       const lpRand = createPRNG(cfg.seed + i * 1000);
-      const pts = generateJitteredGrid(width, regionHeight, cellSize, 0.8, lpRand);
+      const pts = generateJitteredGrid(width, regionHeight, cellSize, 0.7, lpRand);
       // Offset points to the region's Y origin.
       for (const pt of pts) {
         pt.y += minY;
       }
       const tris = triangulate(pts);
-      const layerColors = [
-        layerColor,
-        { h: layerColor.h, s: layerColor.s, l: Math.min(layerColor.l + 8, 100) },
-        { h: layerColor.h, s: layerColor.s, l: Math.max(layerColor.l - 8, 0) },
-      ];
-      renderTriangles(ctx, pts, tris, layerColors, 135, 0.7, 0.6, lpRand);
+      // Single base color → shading provides all variation.
+      renderTriangles(ctx, pts, tris, [layerColor], 135, 0.8, 0.7);
       ctx.restore();
     } else {
       ctx.fillStyle = hslToCSS(layerColor);

@@ -70,8 +70,11 @@ APIs, Canvas, localStorage) and are not tested via unit tests.
   dropdowns.
 - **B7: Pattern change** → Pattern type dropdown changes the layer's `patternType` and
   resets config to the new pattern's `defaultConfig()`.
-- **B8: Opacity label** → The opacity slider displays a percentage label (e.g. "75%")
-  that updates in real-time during slider interaction.
+- **B8: Opacity label** → The opacity slider displays "Op" label, a range input, and a
+  percentage label (e.g. "75%") that updates in real-time during slider interaction.
+  The group is centered in the available space.
+- **B9: Expand pressed state** → The expand/collapse button uses `.neu-btn--pressed`
+  (inset shadow) when the layer is expanded, visually indicating its toggled state.
 
 ### Known Enum Options
 
@@ -80,6 +83,7 @@ APIs, Canvas, localStorage) and are not tested via unit tests.
 - `particles.style` → dots, bokeh, constellation
 - `text.align` → left, center, right
 - `landscape.style` → mountains, hills, dunes, mesa
+- `landscape.fill` → solid, lowpoly
 - `celestial.style` → planet, moon, sun, starfield
 
 ### Exports

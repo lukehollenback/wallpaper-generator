@@ -39,9 +39,9 @@ export function draw(ctx, width, height, colors, config) {
   // Triangulate.
   const triangles = triangulate(points);
 
-  // Render shaded triangles.
+  // Render shaded triangles with positional color gradient.
   renderTriangles(
     ctx, points, triangles, colors,
-    cfg.lightAngle, cfg.lightIntensity, cfg.contrast, rand
+    cfg.lightAngle, cfg.lightIntensity, cfg.contrast
   );
 }

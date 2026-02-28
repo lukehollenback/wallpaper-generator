@@ -164,9 +164,8 @@ describe('lowpoly-utils', () => {
       ];
       const triangles = [[0, 1, 2]];
       const colors = [{ h: 200, s: 50, l: 50 }];
-      const rand = mulberry32(42);
 
-      renderTriangles(ctx, points, triangles, colors, 135, 0.7, 0.6, rand);
+      renderTriangles(ctx, points, triangles, colors, 135, 0.7, 0.6);
 
       expect(ctx.beginPath).toHaveBeenCalledTimes(1);
       expect(ctx.fill).toHaveBeenCalledTimes(1);
@@ -175,8 +174,7 @@ describe('lowpoly-utils', () => {
 
     it('does nothing with empty colors', () => {
       const ctx = { beginPath: vi.fn(), fill: vi.fn() };
-      const rand = mulberry32(42);
-      renderTriangles(ctx, [], [], [], 0, 0.5, 0.5, rand);
+      renderTriangles(ctx, [], [], [], 0, 0.5, 0.5);
       expect(ctx.beginPath).not.toHaveBeenCalled();
     });
   });

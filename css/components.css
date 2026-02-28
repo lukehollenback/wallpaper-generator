@@ -3,7 +3,8 @@
   display: grid;
   grid-template-columns: 380px 1fr;
   grid-template-rows: auto 1fr auto;
-  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
   gap: var(--space-md);
   padding: var(--space-md);
 }
@@ -48,10 +49,31 @@
 /* ========= Controls Panel ========= */
 .controls-panel {
   overflow-y: auto;
+  overflow-x: hidden;
   max-height: calc(100vh - 140px);
   display: flex;
   flex-direction: column;
   gap: var(--space-lg);
+  scrollbar-width: thin;
+  scrollbar-color: var(--text-muted) transparent;
+}
+
+.controls-panel::-webkit-scrollbar {
+  width: 6px;
+}
+
+.controls-panel::-webkit-scrollbar-track {
+  background: transparent;
+  margin-block: var(--radius);
+}
+
+.controls-panel::-webkit-scrollbar-thumb {
+  background-color: var(--text-muted);
+  border-radius: 3px;
+}
+
+.controls-panel::-webkit-scrollbar-thumb:hover {
+  background-color: var(--text-secondary);
 }
 
 .control-section {
@@ -137,6 +159,15 @@
   padding: 0;
   border-radius: var(--radius-sm);
   font-size: 1.1rem;
+}
+
+.neu-btn--pressed {
+  box-shadow: var(--shadow-inset);
+  background: var(--bg-input);
+}
+
+.neu-btn--pressed:hover {
+  transform: none;
 }
 
 .neu-btn--danger:hover {
@@ -321,13 +352,22 @@
   display: flex;
   align-items: center;
   gap: 4px;
-  flex-shrink: 1;
+  flex: 1 1 auto;
   min-width: 0;
+  justify-content: center;
+}
+
+.layer-row .layer-opacity-text {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
 }
 
 .layer-row .layer-opacity-group .neu-range {
-  width: 48px;
-  min-width: 32px;
+  width: 64px;
+  min-width: 40px;
   flex-shrink: 1;
 }
 
@@ -581,9 +621,9 @@
 }
 
 /* ========= Responsive: Tablet ========= */
-@media (max-width: 1024px) {
+@media (max-width: 1100px) {
   .app-layout {
-    grid-template-columns: 320px 1fr;
+    grid-template-columns: 340px 1fr;
   }
 
   .controls-panel {
@@ -592,10 +632,13 @@
 }
 
 /* ========= Responsive: Mobile ========= */
-@media (max-width: 768px) {
+@media (max-width: 960px) {
   .app-layout {
     grid-template-columns: 1fr;
     grid-template-rows: auto auto 1fr auto;
+    height: auto;
+    min-height: 100vh;
+    overflow: visible;
     gap: var(--space-sm);
     padding: var(--space-sm);
   }
