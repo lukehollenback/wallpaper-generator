@@ -3,8 +3,9 @@
  *
  * Renders the interactive layer stack UI. Each layer row includes a drag handle,
  * pattern type selector, opacity slider, blend mode dropdown, expand/collapse for
- * pattern-specific config, duplicate, and delete controls. Uses HTML5 drag-and-drop
- * for reordering. Delegates all state mutations to the immutable layers.js API.
+ * pattern-specific config, duplicate, and delete controls. Uses pointer events for
+ * smooth drag-and-drop reordering with animated gap insertion. Delegates all state
+ * mutations to the immutable layers.js API.
  */
 
 import {
@@ -86,13 +87,16 @@ export function renderLayers(state, onChange) {
 function createLayerRow(layer, state, onChange) {
   const row = document.createElement('div');
   row.className = 'layer-row';
-  row.draggable = true;
   row.dataset.layerId = layer.id;
 
-  // Drag handle.
+  // Drag handle — pointer-event-based smooth drag.
   const handle = document.createElement('span');
   handle.className = 'drag-handle';
   handle.appendChild(icon('grip-vertical', { width: 14, height: 14 }));
+  handle.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    startDrag(e, layer, state, onChange);
+  });
 
   // Pattern type selector.
   const typeSelect = document.createElement('select');
@@ -118,10 +122,6 @@ function createLayerRow(layer, state, onChange) {
     onChange();
   });
 
-  // Prevent select from triggering drag.
-  typeSelect.addEventListener('mousedown', (e) => e.stopPropagation());
-  typeSelect.addEventListener('pointerdown', (e) => e.stopPropagation());
-
   // Opacity control group (label + slider).
   const opacityGroup = document.createElement('div');
   opacityGroup.className = 'layer-opacity-group';
@@ -143,14 +143,6 @@ function createLayerRow(layer, state, onChange) {
     opacityLabel.textContent = `${Math.round(val * 100)}%`;
     state.layers = updateLayer(state.layers, layer.id, { opacity: val });
     onChange();
-  });
-
-  // Prevent slider interaction from triggering the parent row's drag-and-drop.
-  opacitySlider.addEventListener('mousedown', (e) => e.stopPropagation());
-  opacitySlider.addEventListener('pointerdown', (e) => e.stopPropagation());
-  opacitySlider.addEventListener('dragstart', (e) => {
-    e.stopPropagation();
-    e.preventDefault();
   });
 
   opacityGroup.appendChild(opacitySlider);
@@ -213,37 +205,136 @@ function createLayerRow(layer, state, onChange) {
   row.appendChild(spacer);
   row.appendChild(actions);
 
-  // Drag-and-drop.
-  row.addEventListener('dragstart', (e) => {
-    e.dataTransfer.setData('text/plain', layer.id);
-    e.dataTransfer.effectAllowed = 'move';
-    row.classList.add('dragging');
+  return row;
+}
+
+// ---------------------------------------------------------------------------
+// Smooth Pointer-Event Drag-and-Drop
+// ---------------------------------------------------------------------------
+
+let dragState = null;
+
+function startDrag(e, layer, state, onChange) {
+  const container = document.getElementById('layers-list');
+  const wrappers = [...container.querySelectorAll('.layer-wrapper')];
+  const draggedWrapper = wrappers.find(
+    (w) => w.querySelector('.layer-row')?.dataset.layerId === layer.id
+  );
+  if (!draggedWrapper) return;
+
+  // Capture the pointer for smooth tracking.
+  e.target.setPointerCapture(e.pointerId);
+
+  // Record the bounding rects and visual order of all wrappers.
+  const items = wrappers.map((w) => {
+    const rect = w.getBoundingClientRect();
+    return { el: w, id: w.querySelector('.layer-row')?.dataset.layerId, rect, midY: rect.top + rect.height / 2 };
   });
 
-  row.addEventListener('dragend', () => {
-    row.classList.remove('dragging');
-  });
+  const draggedIdx = items.findIndex((it) => it.id === layer.id);
+  const draggedRect = items[draggedIdx].rect;
 
-  row.addEventListener('dragover', (e) => {
-    e.preventDefault();
-    e.dataTransfer.dropEffect = 'move';
-  });
+  // Create a floating clone.
+  const clone = draggedWrapper.cloneNode(true);
+  clone.className = 'layer-wrapper layer-drag-clone';
+  clone.style.position = 'fixed';
+  clone.style.left = draggedRect.left + 'px';
+  clone.style.top = draggedRect.top + 'px';
+  clone.style.width = draggedRect.width + 'px';
+  clone.style.zIndex = '1000';
+  clone.style.pointerEvents = 'none';
+  document.body.appendChild(clone);
 
-  row.addEventListener('drop', (e) => {
-    e.preventDefault();
-    const draggedId = e.dataTransfer.getData('text/plain');
-    if (draggedId === layer.id) return;
+  // Mark original as placeholder.
+  draggedWrapper.classList.add('layer-drag-placeholder');
 
-    // Find the visual index (reversed), then convert to stack index.
-    const targetVisualIndex = [...state.layers].reverse().findIndex((l) => l.id === layer.id);
-    const targetStackIndex = state.layers.length - 1 - targetVisualIndex;
+  dragState = {
+    layerId: layer.id,
+    clone,
+    container,
+    items,
+    draggedIdx,
+    currentIdx: draggedIdx,
+    startY: e.clientY,
+    offsetY: e.clientY - draggedRect.top,
+    state,
+    onChange,
+  };
 
-    state.layers = reorderLayer(state.layers, draggedId, targetStackIndex);
+  // Bind move and up listeners.
+  const onMove = (ev) => moveDrag(ev);
+  const onUp = (ev) => {
+    endDrag(ev);
+    document.removeEventListener('pointermove', onMove);
+    document.removeEventListener('pointerup', onUp);
+  };
+  document.addEventListener('pointermove', onMove);
+  document.addEventListener('pointerup', onUp);
+}
+
+function moveDrag(e) {
+  if (!dragState) return;
+  const { clone, items, draggedIdx, offsetY } = dragState;
+
+  // Move clone to follow cursor.
+  clone.style.top = (e.clientY - offsetY) + 'px';
+
+  // Determine which slot the cursor is over.
+  const cursorY = e.clientY;
+  let newIdx = items.length - 1;
+  for (let i = 0; i < items.length; i++) {
+    if (cursorY < items[i].midY) {
+      newIdx = i;
+      break;
+    }
+  }
+
+  if (newIdx === dragState.currentIdx) return;
+  dragState.currentIdx = newIdx;
+
+  // Animate other items to make space. Each non-dragged item gets a translateY
+  // based on whether it needs to shift to accommodate the dragged item.
+  const draggedHeight = items[draggedIdx].rect.height + 8; // 8px gap.
+  for (let i = 0; i < items.length; i++) {
+    if (i === draggedIdx) continue;
+    const item = items[i];
+    let shift = 0;
+    if (draggedIdx < newIdx) {
+      // Dragging down: items between old and new positions shift up.
+      if (i > draggedIdx && i <= newIdx) shift = -draggedHeight;
+    } else {
+      // Dragging up: items between new and old positions shift down.
+      if (i >= newIdx && i < draggedIdx) shift = draggedHeight;
+    }
+    item.el.style.transition = 'transform 0.2s ease';
+    item.el.style.transform = shift ? `translateY(${shift}px)` : '';
+  }
+}
+
+function endDrag() {
+  if (!dragState) return;
+  const { clone, items, draggedIdx, currentIdx, layerId, state, onChange } = dragState;
+
+  // Clean up clone and placeholder.
+  clone.remove();
+  items[draggedIdx].el.classList.remove('layer-drag-placeholder');
+
+  // Reset transforms on all items.
+  for (const item of items) {
+    item.el.style.transition = '';
+    item.el.style.transform = '';
+  }
+
+  // Commit the reorder if position changed.
+  if (currentIdx !== draggedIdx) {
+    // Visual indices are reversed from the stack. Convert.
+    const targetStackIndex = state.layers.length - 1 - currentIdx;
+    state.layers = reorderLayer(state.layers, layerId, targetStackIndex);
     renderLayers(state, onChange);
     onChange();
-  });
+  }
 
-  return row;
+  dragState = null;
 }
 
 // ---------------------------------------------------------------------------

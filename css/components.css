@@ -275,6 +275,11 @@
   height: 100%;
 }
 
+/* ========= Layer Wrapper ========= */
+.layer-wrapper {
+  will-change: transform;
+}
+
 /* ========= Layer Row ========= */
 .layer-row {
   display: flex;
@@ -292,9 +297,17 @@
   background: var(--bg-panel-hover);
 }
 
-.layer-row.dragging {
-  opacity: 0.5;
-  box-shadow: var(--shadow-outset);
+/* Placeholder left in the list while dragging. */
+.layer-drag-placeholder {
+  opacity: 0.2;
+}
+
+/* Floating clone that follows the cursor. */
+.layer-drag-clone {
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  opacity: 0.92;
+  border-radius: var(--radius-sm);
+  transform: scale(1.02);
 }
 
 .layer-row .drag-handle {
