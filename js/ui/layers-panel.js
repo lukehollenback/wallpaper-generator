@@ -23,6 +23,12 @@ import { icon, refreshIcons } from './icons.js';
 // Track which layers are expanded.
 const expandedSet = new Set();
 
+/** Capitalize first letter of a string for display. */
+function capitalize(str) {
+  if (!str) return str;
+  return str.charAt(0).toUpperCase() + str.slice(1);
+}
+
 // Known enum options for pattern config fields.
 const KNOWN_OPTIONS = {
   gradient: { type: ['linear', 'radial', 'conic'] },
@@ -107,7 +113,7 @@ function createLayerRow(layer, state, onChange) {
   registry.list().forEach((n) => {
     const opt = document.createElement('option');
     opt.value = n;
-    opt.textContent = n;
+    opt.textContent = capitalize(n);
     typeSelect.appendChild(opt);
   });
   typeSelect.value = layer.patternType;
@@ -350,7 +356,7 @@ function createConfigPanel(layer, state, onChange) {
   VALID_BLEND_MODES.forEach((mode) => {
     const opt = document.createElement('option');
     opt.value = mode;
-    opt.textContent = mode;
+    opt.textContent = capitalize(mode);
     blendSelect.appendChild(opt);
   });
   blendSelect.value = layer.blendMode;
@@ -374,7 +380,7 @@ function createConfigPanel(layer, state, onChange) {
     row.className = 'config-row';
 
     const label = document.createElement('label');
-    label.textContent = fieldName;
+    label.textContent = capitalize(fieldName);
 
     let input;
 
@@ -386,7 +392,7 @@ function createConfigPanel(layer, state, onChange) {
       knownOpts[fieldName].forEach((val) => {
         const opt = document.createElement('option');
         opt.value = val;
-        opt.textContent = val;
+        opt.textContent = capitalize(val);
         input.appendChild(opt);
       });
       input.value = currentValue;
