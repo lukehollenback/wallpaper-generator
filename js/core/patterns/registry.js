@@ -7,6 +7,13 @@
  * Specification → docs/specs/patterns.md
  */
 
+import * as gradient from './gradient.js';
+import * as geometric from './geometric.js';
+import * as waves from './waves.js';
+import * as noise from './noise.js';
+import * as particles from './particles.js';
+import * as text from './text.js';
+
 const patterns = new Map();
 
 export function register(patternModule) {
@@ -25,3 +32,11 @@ export function get(name) {
 export function list() {
   return Array.from(patterns.keys());
 }
+
+// Register built-in patterns.
+register(gradient);
+register(geometric);
+register(waves);
+register(noise);
+register(particles);
+register(text);
