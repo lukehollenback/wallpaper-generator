@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wallpaper Generator</title>
+  <meta name="description" content="Generate beautiful desktop and mobile wallpapers with color theory palettes and layered patterns.">
+
+  <!-- Fonts. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Styles. -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Header. -->
+    <header class="app-header">
+      <h1>
+        <span class="logo-icon">&#9648;</span>
+        Wallpaper Generator
+      </h1>
+      <div class="flex-row">
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark/light mode"></button>
+      </div>
+    </header>
+
+    <!-- Controls Panel (left). -->
+    <aside class="glass-panel controls-panel" id="controls-panel">
+      <!-- Presets. -->
+      <section class="control-section">
+        <h3>Presets</h3>
+        <div class="presets-grid" id="presets-grid"></div>
+      </section>
+
+      <!-- Resolution. -->
+      <section class="control-section">
+        <h3>Resolution</h3>
+        <select id="resolution-select" class="neu-select">
+          <optgroup label="Desktop">
+            <option value="1920x1080">1920 &times; 1080 (Full HD)</option>
+            <option value="2560x1440">2560 &times; 1440 (QHD)</option>
+            <option value="3840x2160">3840 &times; 2160 (4K)</option>
+            <option value="5120x2880">5120 &times; 2880 (5K)</option>
+          </optgroup>
+          <optgroup label="Ultrawide">
+            <option value="2560x1080">2560 &times; 1080</option>
+            <option value="3440x1440">3440 &times; 1440</option>
+            <option value="5120x1440">5120 &times; 1440</option>
+          </optgroup>
+          <optgroup label="Mobile">
+            <option value="1080x1920">1080 &times; 1920</option>
+            <option value="1170x2532">1170 &times; 2532 (iPhone)</option>
+            <option value="1440x3120">1440 &times; 3120</option>
+          </optgroup>
+          <option value="custom">Custom...</option>
+        </select>
+        <div id="resolution-custom" class="resolution-custom">
+          <input type="number" id="custom-width" class="neu-input" placeholder="Width" min="100" max="7680">
+          <span class="separator">&times;</span>
+          <input type="number" id="custom-height" class="neu-input" placeholder="Height" min="100" max="4320">
+        </div>
+      </section>
+
+      <!-- Color Palette. -->
+      <section class="control-section">
+        <div class="flex-between">
+          <h3>Color Palette</h3>
+          <button id="randomize-color" class="neu-btn neu-btn--sm" title="Random base color">&#x1f3b2;</button>
+        </div>
+        <select id="harmony-select" class="neu-select">
+          <option value="complementary">Complementary</option>
+          <option value="analogous">Analogous</option>
+          <option value="triadic" selected>Triadic</option>
+          <option value="split-complementary">Split-Complementary</option>
+          <option value="tetradic">Tetradic</option>
+        </select>
+        <div id="palette-bar" class="palette-bar"></div>
+      </section>
+
+      <!-- Layers. -->
+      <section class="control-section">
+        <div class="flex-between">
+          <h3>Layers</h3>
+          <button id="add-layer" class="neu-btn neu-btn--sm">+ Add</button>
+        </div>
+        <div id="layers-list" class="flex-col"></div>
+      </section>
+    </aside>
+
+    <!-- Preview Panel (right). -->
+    <main class="glass-panel preview-panel" id="preview-panel">
+      <div class="flex-between">
+        <div class="preview-mode-toggle" id="preview-mode-toggle">
+          <button class="neu-btn active" data-mode="dark">Dark</button>
+          <button class="neu-btn" data-mode="light">Light</button>
+        </div>
+        <div class="export-bar">
+          <button id="download-dark" class="neu-btn neu-btn--sm">&#x2B07; Dark</button>
+          <button id="download-light" class="neu-btn neu-btn--sm">&#x2B07; Light</button>
+          <button id="download-both" class="neu-btn neu-btn--sm neu-btn--primary">&#x2B07; Both</button>
+          <button id="share-link" class="neu-btn neu-btn--sm">&#x1F517; Share</button>
+        </div>
+      </div>
+      <div class="preview-container" id="preview-container">
+        <canvas id="preview-canvas"></canvas>
+      </div>
+    </main>
+
+    <!-- Footer. -->
+    <footer class="app-footer">
+      <div>
+        Crafted with <span class="heart">&hearts;</span> by
+        <a href="https://lukehollenback.me" target="_blank" rel="noopener">Luke Hollenback</a>
+        and <a href="https://claude.ai" target="_blank" rel="noopener">Claude Code</a>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/lukehollenback/wallpaper-generator" target="_blank" rel="noopener">GitHub</a>
+        <span>&middot;</span>
+        <span>Built with spec-driven development</span>
+        <span>&middot;</span>
+        <span>&copy; 2026 Luke Hollenback</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Toast notification. -->
+  <div id="toast" class="toast"></div>
+
+  <!-- App entry point. -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
