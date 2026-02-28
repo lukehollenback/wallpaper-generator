@@ -14,7 +14,8 @@ let currentMode = 'dark';
 let renderTimeout = null;
 
 /**
- * Initialize preview mode toggle buttons and trigger the first render.
+ * Initialize preview mode toggle buttons, a ResizeObserver for responsive
+ * re-rendering, and trigger the first render.
  * @param {object} state - The shared app state.
  * @param {function} onChange - Unused here but kept for API symmetry.
  */
@@ -28,6 +29,13 @@ export function initPreview(state, onChange) {
       updatePreview(state);
     });
   });
+
+  // Re-render when the preview container resizes (e.g. responsive breakpoint change).
+  const container = document.getElementById('preview-container');
+  if (container && typeof ResizeObserver !== 'undefined') {
+    const ro = new ResizeObserver(() => updatePreview(state));
+    ro.observe(container);
+  }
 
   // Initial render.
   updatePreview(state);

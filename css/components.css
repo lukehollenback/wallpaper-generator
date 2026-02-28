@@ -575,6 +575,10 @@
     order: 1;
   }
 
+  .app-footer {
+    order: 3;
+  }
+
   .glass-panel {
     padding: var(--space-md);
   }

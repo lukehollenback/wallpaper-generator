@@ -27,6 +27,8 @@ const KNOWN_OPTIONS = {
   geometric: { shape: ['triangles', 'hexagons', 'squares', 'circles', 'diamonds'] },
   particles: { style: ['dots', 'bokeh', 'constellation'] },
   text: { align: ['left', 'center', 'right'] },
+  landscape: { style: ['mountains', 'hills', 'dunes', 'mesa'] },
+  celestial: { style: ['planet', 'moon', 'sun', 'starfield'] },
 };
 
 /**
@@ -132,6 +134,14 @@ function createLayerRow(layer, state, onChange) {
     opacitySlider.title = `Opacity: ${val.toFixed(2)}`;
     state.layers = updateLayer(state.layers, layer.id, { opacity: val });
     onChange();
+  });
+
+  // Prevent slider interaction from triggering the parent row's drag-and-drop.
+  opacitySlider.addEventListener('mousedown', (e) => e.stopPropagation());
+  opacitySlider.addEventListener('pointerdown', (e) => e.stopPropagation());
+  opacitySlider.addEventListener('dragstart', (e) => {
+    e.stopPropagation();
+    e.preventDefault();
   });
 
   // Actions container.
