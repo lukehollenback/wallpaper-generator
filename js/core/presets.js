@@ -680,7 +680,64 @@ export const presets = [
     },
   },
 
-  // 16. Desert Night → gradient + landscape dunes + celestial starfield.
+  // 16. Crimson Moonrise → warm split-complementary, gradient + moon + mountains + noise.
+  {
+    name: 'Crimson Moonrise',
+    description: 'Warm crimson peaks under a glowing moon with subtle luminosity noise texture.',
+    createConfig() {
+      return {
+        version: 1,
+        resolution: { width: 1920, height: 1080 },
+        palette: {
+          base: { h: 9, s: 82, l: 47 },
+          harmony: 'split-complementary',
+          colors: [
+            { h: 9, s: 82, l: 47 },
+            { h: 159, s: 82, l: 47 },
+            { h: 219, s: 82, l: 47 },
+          ],
+        },
+        layers: [
+          {
+            id: 'preset-crimson-1',
+            patternType: 'gradient',
+            patternConfig: { type: 'linear', angle: 180, x: 0.5, y: 0.5 },
+            opacity: 1,
+            blendMode: 'source-over',
+            filters: { blur: 0, brightness: 1, contrast: 1, hueRotate: 0 },
+          },
+          {
+            id: 'preset-crimson-2',
+            patternType: 'celestial',
+            patternConfig: { style: 'moon', size: 0.12, x: 0.3, y: 0.2, hasGlow: true,
+              seed: 77 },
+            opacity: 0.9,
+            blendMode: 'screen',
+            filters: { blur: 0, brightness: 1, contrast: 1, hueRotate: 0 },
+          },
+          {
+            id: 'preset-crimson-3',
+            patternType: 'landscape',
+            patternConfig: { style: 'mountains', layers: 4, jaggedness: 0.7, heightMin: 0.15,
+              heightMax: 0.55, horizon: 0.65, seed: 33 },
+            opacity: 1,
+            blendMode: 'source-over',
+            filters: { blur: 0, brightness: 1, contrast: 1, hueRotate: 0 },
+          },
+          {
+            id: 'preset-crimson-4',
+            patternType: 'noise',
+            patternConfig: { scale: 20, octaves: 4, z: 0 },
+            opacity: 0.1,
+            blendMode: 'luminosity',
+            filters: { blur: 0, brightness: 1, contrast: 1, hueRotate: 0 },
+          },
+        ],
+      };
+    },
+  },
+
+  // 17. Desert Night → gradient + landscape dunes + celestial starfield.
   {
     name: 'Desert Night',
     description: 'Rolling sand dunes under a star-filled night sky.',
