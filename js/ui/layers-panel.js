@@ -128,17 +128,10 @@ function createLayerRow(layer, state, onChange) {
     onChange();
   });
 
-  // Opacity control group (label + slider).
-  const opacityGroup = document.createElement('div');
-  opacityGroup.className = 'layer-opacity-group';
-
-  const opacityLabel = document.createElement('span');
-  opacityLabel.className = 'layer-opacity-label';
-  opacityLabel.textContent = `${Math.round(layer.opacity * 100)}%`;
-
+  // Opacity slider.
   const opacitySlider = document.createElement('input');
   opacitySlider.type = 'range';
-  opacitySlider.className = 'neu-range';
+  opacitySlider.className = 'neu-range layer-opacity-slider';
   opacitySlider.min = '0';
   opacitySlider.max = '1';
   opacitySlider.step = '0.01';
@@ -146,18 +139,9 @@ function createLayerRow(layer, state, onChange) {
   opacitySlider.title = 'Opacity';
   opacitySlider.addEventListener('input', (e) => {
     const val = parseFloat(e.target.value);
-    opacityLabel.textContent = `${Math.round(val * 100)}%`;
     state.layers = updateLayer(state.layers, layer.id, { opacity: val });
     onChange();
   });
-
-  const opacityText = document.createElement('span');
-  opacityText.className = 'layer-opacity-text';
-  opacityText.textContent = 'Op';
-
-  opacityGroup.appendChild(opacityText);
-  opacityGroup.appendChild(opacitySlider);
-  opacityGroup.appendChild(opacityLabel);
 
   // Actions container (pushed to far-right via margin-left: auto in CSS).
   const actions = document.createElement('div');
@@ -210,7 +194,7 @@ function createLayerRow(layer, state, onChange) {
 
   row.appendChild(handle);
   row.appendChild(typeSelect);
-  row.appendChild(opacityGroup);
+  row.appendChild(opacitySlider);
   row.appendChild(actions);
 
   return row;

@@ -70,9 +70,8 @@ APIs, Canvas, localStorage) and are not tested via unit tests.
   dropdowns.
 - **B7: Pattern change** → Pattern type dropdown changes the layer's `patternType` and
   resets config to the new pattern's `defaultConfig()`.
-- **B8: Opacity label** → The opacity slider displays "Op" label, a range input, and a
-  percentage label (e.g. "75%") that updates in real-time during slider interaction.
-  The group is centered in the available space.
+- **B8: Opacity slider** → A bare range input (0–1, step 0.01) with `title="Opacity"`.
+  Fills available space between the pattern type selector and the action buttons.
 - **B9: Expand pressed state** → The expand/collapse button uses `.neu-btn--pressed`
   (inset shadow) when the layer is expanded, visually indicating its toggled state.
 

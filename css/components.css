@@ -56,6 +56,7 @@
   gap: var(--space-lg);
   scrollbar-width: thin;
   scrollbar-color: var(--text-muted) transparent;
+  scrollbar-gutter: stable;
 }
 
 .controls-panel::-webkit-scrollbar {
@@ -348,35 +349,10 @@
   flex-shrink: 0;
 }
 
-.layer-row .layer-opacity-group {
-  display: flex;
-  align-items: center;
-  gap: 4px;
+.layer-row .layer-opacity-slider {
   flex: 1 1 auto;
-  min-width: 0;
-  justify-content: center;
-}
-
-.layer-row .layer-opacity-text {
-  font-size: 0.65rem;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  flex-shrink: 0;
-}
-
-.layer-row .layer-opacity-group .neu-range {
-  width: 64px;
   min-width: 40px;
-  flex-shrink: 1;
-}
-
-.layer-row .layer-opacity-label {
-  font-size: 0.7rem;
-  color: var(--text-muted);
-  min-width: 28px;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
+  max-width: 80px;
 }
 
 .layer-row .layer-actions {
