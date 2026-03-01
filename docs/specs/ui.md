@@ -83,7 +83,6 @@ APIs, Canvas, localStorage) and are not tested via unit tests.
 - `particles.style` → dots, bokeh, constellation
 - `text.align` → left, center, right
 - `landscape.style` → mountains, hills, dunes, mesa
-- `landscape.fill` → solid, lowpoly
 - `celestial.style` → planet, moon, sun, starfield
 
 ### Exports
@@ -102,10 +101,6 @@ APIs, Canvas, localStorage) and are not tested via unit tests.
 - **B3: Mode toggle** → Dark/light toggle buttons switch the preview variant.
 - **B4: Resize observer** → A ResizeObserver re-renders the preview when the
   container size changes (e.g. responsive breakpoint transition).
-- **B5: Canvas drag** → Layers with x/y config fields (celestial, text) can be
-  dragged directly on the canvas. Detects the topmost draggable layer under the
-  cursor, anchors the drag offset, updates config in real-time (bypasses debounce),
-  and clamps coordinates to 0-1. Cursor shows grab/grabbing indicators.
 
 ### Exports
 

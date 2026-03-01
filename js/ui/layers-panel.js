@@ -35,7 +35,7 @@ const KNOWN_OPTIONS = {
   geometric: { shape: ['triangles', 'hexagons', 'squares', 'circles', 'diamonds'] },
   particles: { style: ['dots', 'bokeh', 'constellation'] },
   text: { align: ['left', 'center', 'right'] },
-  landscape: { style: ['mountains', 'hills', 'dunes', 'mesa'], fill: ['solid', 'lowpoly'] },
+  landscape: { style: ['mountains', 'hills', 'dunes', 'mesa'] },
   celestial: { style: ['planet', 'moon', 'sun', 'starfield'] },
 };
 
