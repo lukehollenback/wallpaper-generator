@@ -37,6 +37,7 @@ const KNOWN_OPTIONS = {
   text: { align: ['left', 'center', 'right'] },
   landscape: { style: ['mountains', 'hills', 'dunes', 'mesa'] },
   celestial: { style: ['planet', 'moon', 'sun', 'starfield'] },
+  texture: { style: ['triangles', 'grid', 'crosshatch', 'dots', 'diamonds'] },
 };
 
 /**

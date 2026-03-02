@@ -93,3 +93,20 @@ Every pattern module exports:
     outward at seeded random angles with low opacity.
   - `starfield` → scatters `starCount` small circles (varying size 0.5-3px) at seeded
     random positions. Varying brightness/opacity. ~15% of stars are larger (twinkling).
+
+### texture
+- Config: `{ style: 'triangles'|'grid'|'crosshatch'|'dots'|'diamonds', scale: number,
+  rotation: number, strokeWidth: number, seed: number }`
+- Defaults: `{ style: 'triangles', scale: 40, rotation: 0, strokeWidth: 1, seed: 42 }`
+- Fast tiled textures rendered via `createPattern()`. Ideal as overlay/light-map layers
+  controlled through opacity and blend mode.
+- `scale` → tile cell size in pixels (clamped 8-200).
+- `rotation` → degrees of rotation applied to the tiled pattern (0-360).
+- `strokeWidth` → edge line thickness (0 = no stroke).
+- Styles:
+  - `triangles` → tessellated triangle grid with alternating palette colors and slight
+    lightness variation for a faceted look. 2×2 cell tile with diagonal splits.
+  - `grid` → regular horizontal/vertical lines at cell intervals.
+  - `crosshatch` → diagonal lines crossing in both directions.
+  - `dots` → evenly spaced circles (radius ≈ 20% of cell size).
+  - `diamonds` → rotated square tessellation with palette cycling and lightness variation.

@@ -83,6 +83,7 @@ APIs, Canvas, localStorage) and are not tested via unit tests.
 - `text.align` → left, center, right
 - `landscape.style` → mountains, hills, dunes, mesa
 - `celestial.style` → planet, moon, sun, starfield
+- `texture.style` → triangles, grid, crosshatch, dots, diamonds
 
 ### Exports
 
