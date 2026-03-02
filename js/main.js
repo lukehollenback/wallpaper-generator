@@ -30,11 +30,7 @@ const state = {
     colors: [],
   },
   layers: [],
-  crop: {
-    ratio: 'auto',
-    offsetX: 0.5,
-    offsetY: 0.5,
-  },
+  crop: { ratio: 'auto' },
 };
 
 /**
@@ -57,7 +53,7 @@ function loadPreset(preset) {
   state.resolution = config.resolution;
   state.palette = config.palette;
   state.layers = config.layers;
-  state.crop = config.crop || { ratio: 'auto', offsetX: 0.5, offsetY: 0.5 };
+  state.crop = { ratio: config.crop?.ratio || 'auto' };
   // Re-render all UI panels.
   renderPalette(state, onChange);
   renderLayers(state, onChange);
@@ -76,7 +72,7 @@ function loadFromURL() {
     state.resolution = config.resolution;
     state.palette = config.palette;
     state.layers = config.layers;
-    state.crop = config.crop || { ratio: 'auto', offsetX: 0.5, offsetY: 0.5 };
+    state.crop = { ratio: config.crop?.ratio || 'auto' };
     return true;
   }
   return false;

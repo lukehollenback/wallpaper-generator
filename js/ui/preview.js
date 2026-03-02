@@ -6,7 +6,7 @@
  * dark and light mode variants.
  */
 
-import { renderWithCrop } from '../core/renderer.js';
+import { renderStack, computeOutputDimensions } from '../core/renderer.js';
 import { darkVariant, lightVariant } from '../core/color-engine.js';
 import * as registry from '../core/patterns/registry.js';
 
@@ -67,14 +67,15 @@ function doRender(state) {
   const container = document.getElementById('preview-container');
   if (!canvas || !container) return;
 
+  // Compute effective output dimensions (resolution adjusted by render ratio).
+  const output = computeOutputDimensions(state.resolution, state.crop?.ratio);
+
   // Scale canvas to fit the preview container while preserving aspect ratio.
   const maxPreviewWidth = container.clientWidth - 20;
   const maxPreviewHeight = container.clientHeight - 20;
-  const targetW = state.resolution.width;
-  const targetH = state.resolution.height;
-  const scale = Math.min(maxPreviewWidth / targetW, maxPreviewHeight / targetH, 1);
-  const previewW = Math.round(targetW * scale);
-  const previewH = Math.round(targetH * scale);
+  const scale = Math.min(maxPreviewWidth / output.width, maxPreviewHeight / output.height, 1);
+  const previewW = Math.round(output.width * scale);
+  const previewH = Math.round(output.height * scale);
 
   canvas.width = previewW;
   canvas.height = previewH;
@@ -89,5 +90,5 @@ function doRender(state) {
       ? darkVariant(state.palette.colors)
       : lightVariant(state.palette.colors);
 
-  renderWithCrop(ctx, previewW, previewH, colors, state.layers, state.crop, registry);
+  renderStack(ctx, previewW, previewH, colors, state.layers, registry);
 }

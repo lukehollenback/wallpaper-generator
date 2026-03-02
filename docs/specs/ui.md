@@ -48,12 +48,9 @@ APIs, Canvas, localStorage) and are not tested via unit tests.
   regenerates the harmony.
 - **B5: Render Ratio** → `#crop-ratio` select sets `state.crop.ratio`. Options →
   auto (match resolution), 16:9, 3:2, 4:3, 1:1, 3:4, 2:3, 9:16. When a non-auto
-  ratio is selected and differs from the resolution aspect ratio, shows the relevant
-  Pan slider(s): Pan X (`#crop-offset-x`) when the render ratio is wider, Pan Y
-  (`#crop-offset-y`) when taller. Both sliders range 0–1 and control the crop window
-  position. When the render ratio matches the resolution aspect ratio, no pan
-  sliders are shown (no excess to pan). Pan visibility also updates on resolution
-  changes.
+  ratio is selected, the effective output dimensions change to match that aspect
+  ratio (via `computeOutputDimensions`), and the preview canvas shape updates
+  accordingly.
 
 ### Exports
 
