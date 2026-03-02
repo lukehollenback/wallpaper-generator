@@ -25,8 +25,8 @@ Every pattern module exports:
 ## Pattern Types
 
 ### gradient
-- Config: `{ type: 'linear'|'radial'|'conic', angle: number, cx: number, cy: number }`
-- Defaults: `{ type: 'linear', angle: 135, cx: 0.5, cy: 0.5 }`
+- Config: `{ type: 'linear'|'radial'|'conic', angle: number, x: number, y: number }`
+- Defaults: `{ type: 'linear', angle: 135, x: 0.5, y: 0.5 }`
 - Draws linear, radial, or conic gradients with palette colors as stops.
 
 ### geometric

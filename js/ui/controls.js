@@ -57,6 +57,7 @@ function initResolution(state, onChange) {
     customDiv.classList.remove('visible');
     const [w, h] = select.value.split('x').map(Number);
     state.resolution = { width: w, height: h };
+    toggleCropOffsets(state);
     onChange();
   });
 
@@ -67,6 +68,7 @@ function initResolution(state, onChange) {
       width: Math.max(100, Math.min(7680, w)),
       height: Math.max(100, Math.min(4320, h)),
     };
+    toggleCropOffsets(state);
     onChange();
   };
   widthInput.addEventListener('change', onCustomChange);
@@ -146,20 +148,19 @@ function initRandomize(state, onChange) {
 
 function initCrop(state, onChange) {
   const ratioSelect = document.getElementById('crop-ratio');
-  const offsetGroup = document.getElementById('crop-offsets');
   const offsetXSlider = document.getElementById('crop-offset-x');
   const offsetYSlider = document.getElementById('crop-offset-y');
   if (!ratioSelect) return;
 
   // Initialize from state.
   ratioSelect.value = state.crop?.ratio || 'auto';
-  toggleCropOffsets(ratioSelect.value, offsetGroup);
+  toggleCropOffsets(state);
   if (offsetXSlider) offsetXSlider.value = state.crop?.offsetX ?? 0.5;
   if (offsetYSlider) offsetYSlider.value = state.crop?.offsetY ?? 0.5;
 
   ratioSelect.addEventListener('change', () => {
     state.crop.ratio = ratioSelect.value;
-    toggleCropOffsets(ratioSelect.value, offsetGroup);
+    toggleCropOffsets(state);
     onChange();
   });
 
@@ -177,13 +178,43 @@ function initCrop(state, onChange) {
   }
 }
 
-function toggleCropOffsets(ratio, offsetGroup) {
+/**
+ * Show/hide crop offset (pan) sliders based on the current render ratio and resolution.
+ * Pan X only appears when the render ratio is wider than the resolution (horizontal excess).
+ * Pan Y only appears when the render ratio is taller (vertical excess).
+ * When the render ratio matches the resolution, both are hidden.
+ */
+function toggleCropOffsets(state) {
+  const offsetGroup = document.getElementById('crop-offsets');
   if (!offsetGroup) return;
-  if (ratio && ratio !== 'auto') {
-    offsetGroup.classList.add('visible');
-  } else {
+
+  const ratio = state.crop?.ratio;
+  if (!ratio || ratio === 'auto') {
     offsetGroup.classList.remove('visible');
+    return;
   }
+
+  const [rw, rh] = ratio.split(':').map(Number);
+  if (!rw || !rh) {
+    offsetGroup.classList.remove('visible');
+    return;
+  }
+
+  const ratioAR = rw / rh;
+  const targetAR = state.resolution.width / state.resolution.height;
+  const hasHorizontalExcess = ratioAR > targetAR;
+  const hasVerticalExcess = ratioAR < targetAR;
+
+  if (!hasHorizontalExcess && !hasVerticalExcess) {
+    offsetGroup.classList.remove('visible');
+    return;
+  }
+
+  offsetGroup.classList.add('visible');
+  const panXRow = document.getElementById('crop-offset-x')?.closest('.config-row');
+  const panYRow = document.getElementById('crop-offset-y')?.closest('.config-row');
+  if (panXRow) panXRow.style.display = hasHorizontalExcess ? '' : 'none';
+  if (panYRow) panYRow.style.display = hasVerticalExcess ? '' : 'none';
 }
 
 /**
@@ -193,13 +224,12 @@ function toggleCropOffsets(ratio, offsetGroup) {
  */
 export function syncCropUI(state) {
   const ratioSelect = document.getElementById('crop-ratio');
-  const offsetGroup = document.getElementById('crop-offsets');
   const offsetXSlider = document.getElementById('crop-offset-x');
   const offsetYSlider = document.getElementById('crop-offset-y');
   if (!ratioSelect) return;
 
   ratioSelect.value = state.crop?.ratio || 'auto';
-  toggleCropOffsets(ratioSelect.value, offsetGroup);
+  toggleCropOffsets(state);
   if (offsetXSlider) offsetXSlider.value = state.crop?.offsetX ?? 0.5;
   if (offsetYSlider) offsetYSlider.value = state.crop?.offsetY ?? 0.5;
 }
