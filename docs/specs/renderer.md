@@ -37,3 +37,11 @@ off-screen rendering for PNG export.
   - 16:9 → 1920×1080 (already matches).
   - 1:1 → 1920×1920 (square, longer edge preserved).
   - 9:16 → 1080×1920 (portrait, longer edge becomes height).
+
+### B6: Render with Crop
+- Renders patterns at the resolution's native aspect ratio, then center-crops the result to
+  the output dimensions. Patterns always see proportions matching the resolution (e.g. 16:9),
+  regardless of the output shape. When the resolution AR matches the output AR, renders
+  directly with no offscreen canvas.
+- Internal render dimensions are computed to "cover" the output at the resolution's AR.
+  The crop is always centered.

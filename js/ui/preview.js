@@ -6,7 +6,7 @@
  * dark and light mode variants.
  */
 
-import { renderStack, computeOutputDimensions } from '../core/renderer.js';
+import { renderCropped, computeOutputDimensions } from '../core/renderer.js';
 import { darkVariant, lightVariant } from '../core/color-engine.js';
 import * as registry from '../core/patterns/registry.js';
 
@@ -90,5 +90,5 @@ function doRender(state) {
       ? darkVariant(state.palette.colors)
       : lightVariant(state.palette.colors);
 
-  renderStack(ctx, previewW, previewH, colors, state.layers, registry);
+  renderCropped(ctx, previewW, previewH, state.resolution, colors, state.layers, registry);
 }

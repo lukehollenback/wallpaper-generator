@@ -94,20 +94,68 @@ export function computeOutputDimensions(resolution, ratio) {
 }
 
 /**
+ * B6: Render with crop.
+ *
+ * Renders patterns at the resolution's native aspect ratio, then center-crops
+ * the result to the output dimensions. When the aspect ratios already match,
+ * renders directly with no offscreen canvas.
+ *
+ * @param {CanvasRenderingContext2D} ctx → Target rendering context (output sized).
+ * @param {number} outputW → Output width in pixels.
+ * @param {number} outputH → Output height in pixels.
+ * @param {{ width: number, height: number }} resolution → Resolution (sets pattern AR).
+ * @param {Array} colors → HSL palette.
+ * @param {Array} layers → Layer stack.
+ * @param {object} [reg=registry] → Pattern registry.
+ */
+export function renderCropped(ctx, outputW, outputH, resolution, colors, layers, reg = registry) {
+  const resAR = resolution.width / resolution.height;
+  const outputAR = outputW / outputH;
+
+  // If aspect ratios match, render directly.
+  if (Math.abs(resAR - outputAR) < 0.01) {
+    renderStack(ctx, outputW, outputH, colors, layers, reg);
+    return;
+  }
+
+  // Compute internal dimensions that cover the output at the resolution's AR.
+  let renderW, renderH;
+  if (resAR > outputAR) {
+    // Resolution is wider → match output height, extend width.
+    renderH = outputH;
+    renderW = Math.round(outputH * resAR);
+  } else {
+    // Resolution is taller → match output width, extend height.
+    renderW = outputW;
+    renderH = Math.round(outputW / resAR);
+  }
+
+  const { canvas: offscreen, ctx: offCtx } = createCanvas(renderW, renderH);
+  renderStack(offCtx, renderW, renderH, colors, layers, reg);
+
+  // Center-crop to output dimensions.
+  const srcX = Math.round((renderW - outputW) / 2);
+  const srcY = Math.round((renderH - outputH) / 2);
+  ctx.drawImage(offscreen, srcX, srcY, outputW, outputH, 0, 0, outputW, outputH);
+}
+
+/**
  * B3: Render to a PNG Blob.
  *
- * Creates an off-screen canvas, renders the layer stack onto it, and converts
- * the result to a PNG Blob.
+ * Creates an off-screen canvas at output dimensions, renders via renderCropped
+ * (patterns at the resolution's AR, cropped to output shape), and converts
+ * to a PNG Blob.
  *
- * @param {number} width → Canvas width in pixels.
- * @param {number} height → Canvas height in pixels.
+ * @param {number} outputW → Output width in pixels.
+ * @param {number} outputH → Output height in pixels.
  * @param {Array<{h:number, s:number, l:number}>} colors → HSL color palette.
  * @param {Array<object>} layers → Layer objects.
+ * @param {{ width: number, height: number }} resolution → Resolution (pattern AR).
  * @returns {Promise<Blob>} → PNG blob.
  */
-export async function renderToBlob(width, height, colors, layers) {
-  const { canvas, ctx } = createCanvas(width, height);
-  renderStack(ctx, width, height, colors, layers);
+export async function renderToBlob(outputW, outputH, colors, layers, resolution) {
+  const { canvas, ctx } = createCanvas(outputW, outputH);
+  renderCropped(ctx, outputW, outputH, resolution, colors, layers);
   if (canvas.convertToBlob) {
     return canvas.convertToBlob({ type: 'image/png' });
   }

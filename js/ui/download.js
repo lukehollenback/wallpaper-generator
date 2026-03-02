@@ -46,7 +46,7 @@ export function initDownload(getState) {
     const state = getState();
     const output = computeOutputDimensions(state.resolution, state.crop?.ratio);
     const colors = darkVariant(state.palette.colors);
-    const blob = await renderToBlob(output.width, output.height, colors, state.layers);
+    const blob = await renderToBlob(output.width, output.height, colors, state.layers, state.resolution);
     await downloadBlob(blob, `wallpaper-dark-${output.width}x${output.height}.png`);
     showToast('Dark wallpaper downloaded!');
   });
@@ -55,7 +55,7 @@ export function initDownload(getState) {
     const state = getState();
     const output = computeOutputDimensions(state.resolution, state.crop?.ratio);
     const colors = lightVariant(state.palette.colors);
-    const blob = await renderToBlob(output.width, output.height, colors, state.layers);
+    const blob = await renderToBlob(output.width, output.height, colors, state.layers, state.resolution);
     await downloadBlob(blob, `wallpaper-light-${output.width}x${output.height}.png`);
     showToast('Light wallpaper downloaded!');
   });
@@ -66,8 +66,8 @@ export function initDownload(getState) {
     const darkColors = darkVariant(state.palette.colors);
     const lightColors = lightVariant(state.palette.colors);
     const [darkBlob, lightBlob] = await Promise.all([
-      renderToBlob(output.width, output.height, darkColors, state.layers),
-      renderToBlob(output.width, output.height, lightColors, state.layers),
+      renderToBlob(output.width, output.height, darkColors, state.layers, state.resolution),
+      renderToBlob(output.width, output.height, lightColors, state.layers, state.resolution),
     ]);
     await downloadBlob(darkBlob, `wallpaper-dark-${output.width}x${output.height}.png`);
     // Brief delay so the browser does not merge the two download prompts.
