@@ -784,6 +784,199 @@ export const presets = [
       };
     },
   },
+
+  // 18. Faceted Jewel → radial gradient + texture triangles + noise depth.
+  {
+    name: 'Faceted Jewel',
+    description: 'Gemstone-like faceted triangles over a radial gradient with subtle noise depth.',
+    createConfig() {
+      return {
+        version: 1,
+        resolution: { width: 1920, height: 1080 },
+        palette: {
+          base: { h: 170, s: 70, l: 40 },
+          harmony: 'triadic',
+          colors: [
+            { h: 170, s: 70, l: 40 },
+            { h: 290, s: 70, l: 40 },
+            { h: 50, s: 70, l: 40 },
+          ],
+        },
+        layers: [
+          {
+            id: 'preset-jewel-1',
+            patternType: 'gradient',
+            patternConfig: { type: 'radial', angle: 0, x: 0.45, y: 0.45 },
+            opacity: 1,
+            blendMode: 'source-over',
+            filters: { blur: 0, brightness: 1, contrast: 1, hueRotate: 0 },
+          },
+          {
+            id: 'preset-jewel-2',
+            patternType: 'texture',
+            patternConfig: { style: 'triangles', scale: 60, rotation: 0, strokeWidth: 0.5,
+              seed: 42 },
+            opacity: 0.55,
+            blendMode: 'overlay',
+            filters: { blur: 0, brightness: 1, contrast: 1, hueRotate: 0 },
+          },
+          {
+            id: 'preset-jewel-3',
+            patternType: 'noise',
+            patternConfig: { scale: 6, octaves: 3, z: 4 },
+            opacity: 0.15,
+            blendMode: 'soft-light',
+            filters: { blur: 1, brightness: 1, contrast: 1, hueRotate: 0 },
+          },
+        ],
+      };
+    },
+  },
+
+  // 19. Rolling Meadow → gradient + landscape hills + particles dots (fireflies).
+  {
+    name: 'Rolling Meadow',
+    description: 'Gentle green hills with scattered firefly dots over a soft twilight gradient.',
+    createConfig() {
+      return {
+        version: 1,
+        resolution: { width: 1920, height: 1080 },
+        palette: {
+          base: { h: 110, s: 55, l: 45 },
+          harmony: 'analogous',
+          colors: [
+            { h: 80, s: 50, l: 50 },
+            { h: 110, s: 55, l: 45 },
+            { h: 145, s: 50, l: 40 },
+          ],
+        },
+        layers: [
+          {
+            id: 'preset-meadow-1',
+            patternType: 'gradient',
+            patternConfig: { type: 'linear', angle: 175, x: 0.5, y: 0.5 },
+            opacity: 1,
+            blendMode: 'source-over',
+            filters: { blur: 0, brightness: 1, contrast: 1, hueRotate: 0 },
+          },
+          {
+            id: 'preset-meadow-2',
+            patternType: 'landscape',
+            patternConfig: { style: 'hills', layers: 5, jaggedness: 0.3, heightMin: 0.15,
+              heightMax: 0.45, horizon: 0.55, seed: 18 },
+            opacity: 1,
+            blendMode: 'source-over',
+            filters: { blur: 0, brightness: 1, contrast: 1, hueRotate: 0 },
+          },
+          {
+            id: 'preset-meadow-3',
+            patternType: 'particles',
+            patternConfig: { count: 40, minSize: 1, maxSize: 4, connectionDistance: 100,
+              style: 'dots', seed: 73 },
+            opacity: 0.5,
+            blendMode: 'screen',
+            filters: { blur: 1, brightness: 1.2, contrast: 1, hueRotate: 0 },
+          },
+        ],
+      };
+    },
+  },
+
+  // 20. Mesa Twilight → gradient + starfield + landscape mesa.
+  {
+    name: 'Mesa Twilight',
+    description: 'Flat-topped desert mesas silhouetted against a starlit twilight sky.',
+    createConfig() {
+      return {
+        version: 1,
+        resolution: { width: 1920, height: 1080 },
+        palette: {
+          base: { h: 15, s: 60, l: 35 },
+          harmony: 'complementary',
+          colors: [
+            { h: 15, s: 60, l: 35 },
+            { h: 195, s: 50, l: 25 },
+          ],
+        },
+        layers: [
+          {
+            id: 'preset-mesa-1',
+            patternType: 'gradient',
+            patternConfig: { type: 'linear', angle: 180, x: 0.5, y: 0.4 },
+            opacity: 1,
+            blendMode: 'source-over',
+            filters: { blur: 0, brightness: 1, contrast: 1, hueRotate: 0 },
+          },
+          {
+            id: 'preset-mesa-2',
+            patternType: 'celestial',
+            patternConfig: { style: 'starfield', starCount: 180, seed: 37 },
+            opacity: 0.6,
+            blendMode: 'screen',
+            filters: { blur: 0, brightness: 1, contrast: 1, hueRotate: 0 },
+          },
+          {
+            id: 'preset-mesa-3',
+            patternType: 'landscape',
+            patternConfig: { style: 'mesa', layers: 3, jaggedness: 0.4, heightMin: 0.15,
+              heightMax: 0.45, horizon: 0.6, seed: 52 },
+            opacity: 1,
+            blendMode: 'source-over',
+            filters: { blur: 0, brightness: 1, contrast: 1, hueRotate: 0 },
+          },
+        ],
+      };
+    },
+  },
+
+  // 21. Crosshatch Sketch → dark gradient + texture crosshatch + geometric circles.
+  {
+    name: 'Crosshatch Sketch',
+    description: 'Hand-drawn etching aesthetic with crosshatch lines and scattered circles.',
+    createConfig() {
+      return {
+        version: 1,
+        resolution: { width: 1920, height: 1080 },
+        palette: {
+          base: { h: 40, s: 15, l: 25 },
+          harmony: 'split-complementary',
+          colors: [
+            { h: 40, s: 15, l: 25 },
+            { h: 190, s: 20, l: 50 },
+            { h: 250, s: 20, l: 50 },
+          ],
+        },
+        layers: [
+          {
+            id: 'preset-sketch-1',
+            patternType: 'gradient',
+            patternConfig: { type: 'radial', angle: 0, x: 0.5, y: 0.5 },
+            opacity: 1,
+            blendMode: 'source-over',
+            filters: { blur: 0, brightness: 1, contrast: 1, hueRotate: 0 },
+          },
+          {
+            id: 'preset-sketch-2',
+            patternType: 'texture',
+            patternConfig: { style: 'crosshatch', scale: 30, rotation: 0, strokeWidth: 0.5,
+              seed: 11 },
+            opacity: 0.35,
+            blendMode: 'screen',
+            filters: { blur: 0, brightness: 1, contrast: 1, hueRotate: 0 },
+          },
+          {
+            id: 'preset-sketch-3',
+            patternType: 'geometric',
+            patternConfig: { shape: 'circles', density: 8, sizeVariance: 0.6,
+              rotation: 0, filled: false, seed: 44 },
+            opacity: 0.3,
+            blendMode: 'screen',
+            filters: { blur: 0, brightness: 1.1, contrast: 1, hueRotate: 0 },
+          },
+        ],
+      };
+    },
+  },
 ];
 
 /**
