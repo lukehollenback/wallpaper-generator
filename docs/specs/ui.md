@@ -46,11 +46,16 @@ APIs, Canvas, localStorage) and are not tested via unit tests.
   hidden `<input type="color">` that updates the palette on change.
 - **B4: Randomize** → `#randomize-color` button generates a new base color and
   regenerates the harmony.
+- **B5: Render Ratio** → `#crop-ratio` select sets `state.crop.ratio`. Options →
+  auto (match resolution), 16:9, 3:2, 4:3, 1:1, 3:4, 2:3, 9:16. When a non-auto
+  ratio is selected, shows Pan X / Pan Y sliders (`#crop-offset-x`, `#crop-offset-y`)
+  that control the crop window position (0–1).
 
 ### Exports
 
 - `initControls(state, onChange)`
 - `renderPalette(state, onChange)`
+- `syncCropUI(state)`
 
 ## Layers Panel Module (js/ui/layers-panel.js)
 

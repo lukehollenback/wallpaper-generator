@@ -21,6 +21,7 @@ import {
  */
 export function initControls(state, onChange) {
   initResolution(state, onChange);
+  initCrop(state, onChange);
   initHarmony(state, onChange);
   initPalette(state, onChange);
   initRandomize(state, onChange);
@@ -137,4 +138,68 @@ function initRandomize(state, onChange) {
     renderPalette(state, onChange);
     onChange();
   });
+}
+
+// ---------------------------------------------------------------------------
+// Crop / Render Ratio
+// ---------------------------------------------------------------------------
+
+function initCrop(state, onChange) {
+  const ratioSelect = document.getElementById('crop-ratio');
+  const offsetGroup = document.getElementById('crop-offsets');
+  const offsetXSlider = document.getElementById('crop-offset-x');
+  const offsetYSlider = document.getElementById('crop-offset-y');
+  if (!ratioSelect) return;
+
+  // Initialize from state.
+  ratioSelect.value = state.crop?.ratio || 'auto';
+  toggleCropOffsets(ratioSelect.value, offsetGroup);
+  if (offsetXSlider) offsetXSlider.value = state.crop?.offsetX ?? 0.5;
+  if (offsetYSlider) offsetYSlider.value = state.crop?.offsetY ?? 0.5;
+
+  ratioSelect.addEventListener('change', () => {
+    state.crop.ratio = ratioSelect.value;
+    toggleCropOffsets(ratioSelect.value, offsetGroup);
+    onChange();
+  });
+
+  if (offsetXSlider) {
+    offsetXSlider.addEventListener('input', () => {
+      state.crop.offsetX = parseFloat(offsetXSlider.value);
+      onChange();
+    });
+  }
+  if (offsetYSlider) {
+    offsetYSlider.addEventListener('input', () => {
+      state.crop.offsetY = parseFloat(offsetYSlider.value);
+      onChange();
+    });
+  }
+}
+
+function toggleCropOffsets(ratio, offsetGroup) {
+  if (!offsetGroup) return;
+  if (ratio && ratio !== 'auto') {
+    offsetGroup.classList.add('visible');
+  } else {
+    offsetGroup.classList.remove('visible');
+  }
+}
+
+/**
+ * Sync the crop UI controls to match current state. Called when loading
+ * presets or URL configs.
+ * @param {object} state - The shared app state.
+ */
+export function syncCropUI(state) {
+  const ratioSelect = document.getElementById('crop-ratio');
+  const offsetGroup = document.getElementById('crop-offsets');
+  const offsetXSlider = document.getElementById('crop-offset-x');
+  const offsetYSlider = document.getElementById('crop-offset-y');
+  if (!ratioSelect) return;
+
+  ratioSelect.value = state.crop?.ratio || 'auto';
+  toggleCropOffsets(ratioSelect.value, offsetGroup);
+  if (offsetXSlider) offsetXSlider.value = state.crop?.offsetX ?? 0.5;
+  if (offsetYSlider) offsetYSlider.value = state.crop?.offsetY ?? 0.5;
 }

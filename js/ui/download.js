@@ -50,6 +50,7 @@ export function initDownload(getState) {
       state.resolution.height,
       colors,
       state.layers,
+      state.crop,
     );
     await downloadBlob(
       blob,
@@ -66,6 +67,7 @@ export function initDownload(getState) {
       state.resolution.height,
       colors,
       state.layers,
+      state.crop,
     );
     await downloadBlob(
       blob,
@@ -79,8 +81,8 @@ export function initDownload(getState) {
     const darkColors = darkVariant(state.palette.colors);
     const lightColors = lightVariant(state.palette.colors);
     const [darkBlob, lightBlob] = await Promise.all([
-      renderToBlob(state.resolution.width, state.resolution.height, darkColors, state.layers),
-      renderToBlob(state.resolution.width, state.resolution.height, lightColors, state.layers),
+      renderToBlob(state.resolution.width, state.resolution.height, darkColors, state.layers, state.crop),
+      renderToBlob(state.resolution.width, state.resolution.height, lightColors, state.layers, state.crop),
     ]);
     await downloadBlob(
       darkBlob,
@@ -103,6 +105,7 @@ export function initDownload(getState) {
       resolution: state.resolution,
       palette: state.palette,
       layers: state.layers,
+      crop: state.crop,
     };
     const baseURL = window.location.origin + window.location.pathname;
     const url = toShareURL(config, baseURL);

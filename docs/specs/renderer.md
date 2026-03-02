@@ -26,3 +26,14 @@ off-screen rendering for PNG export.
 - Given width, height, base palette colors, and layer stack, uses darkVariant and lightVariant
   from the color engine to create two palettes, renders each, and returns
   `{ dark: Blob, light: Blob }`.
+
+### B5: Compute Crop Dimensions
+- Given target width/height, a ratio string (e.g. '16:9'), and optional offset values
+  (0–1), computes internal render dimensions that "cover" the target at the given aspect
+  ratio. Returns `{ internalW, internalH, srcX, srcY }`. When ratio is 'auto' or null,
+  returns the target dimensions with zero offset.
+
+### B6: Render with Crop
+- When crop is enabled (ratio !== 'auto'), renders the layer stack to an offscreen canvas
+  at the internal dimensions from B5, then copies the cropped region to the target context
+  via `drawImage`. Falls through to B1 (renderStack) when no crop is needed.
