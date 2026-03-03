@@ -9,7 +9,7 @@ APIs, Canvas, localStorage) and are not tested via unit tests.
 | Module | File | Responsibility |
 |--------|------|----------------|
 | Theme | `js/ui/theme.js` | Dark/light mode toggle and persistence. |
-| Controls | `js/ui/controls.js` | Resolution, harmony, palette, randomize. |
+| Controls | `js/ui/controls.js` | Resolution, harmony, palette, randomize.  |
 | Layers Panel | `js/ui/layers-panel.js` | Layer stack CRUD, drag reorder, config. |
 | Preview | `js/ui/preview.js` | Debounced scaled canvas rendering + canvas drag. |
 | Download | `js/ui/download.js` | PNG export and share URL generation. |
@@ -46,17 +46,11 @@ APIs, Canvas, localStorage) and are not tested via unit tests.
   hidden `<input type="color">` that updates the palette on change.
 - **B4: Randomize** → `#randomize-color` button generates a new base color and
   regenerates the harmony.
-- **B5: Render Ratio** → `#crop-ratio` select sets `state.crop.ratio`. Options →
-  auto (match resolution), 16:9, 3:2, 4:3, 1:1, 3:4, 2:3, 9:16. When a non-auto
-  ratio is selected, the effective output dimensions change to match that aspect
-  ratio (via `computeOutputDimensions`), and the preview canvas shape updates
-  accordingly.
 
 ### Exports
 
 - `initControls(state, onChange)`
 - `renderPalette(state, onChange)`
-- `syncCropUI(state)`
 
 ## Layers Panel Module (js/ui/layers-panel.js)
 

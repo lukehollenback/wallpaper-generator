@@ -1,9 +1,9 @@
 /**
  * Controls Module
  *
- * Manages the sidebar controls: resolution selector, render ratio, harmony type,
- * color palette swatches, and the randomize button. Notifies the app via an
- * onChange callback whenever user interaction mutates the app state.
+ * Manages the sidebar controls: resolution selector, harmony type, color palette
+ * swatches, and the randomize button. Notifies the app via an onChange callback
+ * whenever user interaction mutates the app state.
  */
 
 import {
@@ -21,7 +21,6 @@ import {
  */
 export function initControls(state, onChange) {
   initResolution(state, onChange);
-  initCrop(state, onChange);
   initHarmony(state, onChange);
   initPalette(state, onChange);
   initRandomize(state, onChange);
@@ -140,29 +139,3 @@ function initRandomize(state, onChange) {
   });
 }
 
-// ---------------------------------------------------------------------------
-// Render Ratio
-// ---------------------------------------------------------------------------
-
-function initCrop(state, onChange) {
-  const ratioSelect = document.getElementById('crop-ratio');
-  if (!ratioSelect) return;
-
-  ratioSelect.value = state.crop?.ratio || 'auto';
-
-  ratioSelect.addEventListener('change', () => {
-    state.crop.ratio = ratioSelect.value;
-    onChange();
-  });
-}
-
-/**
- * Sync the render ratio UI to match current state. Called when loading
- * presets or URL configs.
- * @param {object} state - The shared app state.
- */
-export function syncCropUI(state) {
-  const ratioSelect = document.getElementById('crop-ratio');
-  if (!ratioSelect) return;
-  ratioSelect.value = state.crop?.ratio || 'auto';
-}

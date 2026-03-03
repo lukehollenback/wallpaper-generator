@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { renderStack, computeOutputDimensions } from '../../js/core/renderer.js';
+import { renderStack } from '../../js/core/renderer.js';
 
 // Mock canvas context that records calls.
 function createMockCtx() {
@@ -164,51 +164,4 @@ describe('renderer', () => {
     });
   });
 
-  describe('B5: computeOutputDimensions', () => {
-    it('returns resolution when ratio is auto', () => {
-      const result = computeOutputDimensions({ width: 1920, height: 1080 }, 'auto');
-      expect(result).toEqual({ width: 1920, height: 1080 });
-    });
-
-    it('returns resolution when ratio is null', () => {
-      const result = computeOutputDimensions({ width: 1920, height: 1080 }, null);
-      expect(result).toEqual({ width: 1920, height: 1080 });
-    });
-
-    it('returns same dimensions when ratio matches resolution', () => {
-      // 1920/1080 ≈ 16:9.
-      const result = computeOutputDimensions({ width: 1920, height: 1080 }, '16:9');
-      expect(result).toEqual({ width: 1920, height: 1080 });
-    });
-
-    it('computes square output from landscape resolution', () => {
-      const result = computeOutputDimensions({ width: 1920, height: 1080 }, '1:1');
-      expect(result).toEqual({ width: 1920, height: 1920 });
-    });
-
-    it('computes portrait output from landscape resolution', () => {
-      const result = computeOutputDimensions({ width: 1920, height: 1080 }, '9:16');
-      expect(result).toEqual({ width: 1080, height: 1920 });
-    });
-
-    it('computes landscape output from portrait resolution', () => {
-      const result = computeOutputDimensions({ width: 1080, height: 1920 }, '16:9');
-      expect(result).toEqual({ width: 1920, height: 1080 });
-    });
-
-    it('computes square output from portrait resolution', () => {
-      const result = computeOutputDimensions({ width: 1080, height: 1920 }, '1:1');
-      expect(result).toEqual({ width: 1920, height: 1920 });
-    });
-
-    it('computes 3:2 output from landscape resolution', () => {
-      const result = computeOutputDimensions({ width: 1920, height: 1080 }, '3:2');
-      expect(result).toEqual({ width: 1920, height: 1280 });
-    });
-
-    it('handles invalid ratio string gracefully', () => {
-      const result = computeOutputDimensions({ width: 1920, height: 1080 }, 'invalid');
-      expect(result).toEqual({ width: 1920, height: 1080 });
-    });
-  });
 });

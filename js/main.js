@@ -7,7 +7,7 @@
  */
 
 import { initTheme, toggleTheme } from './ui/theme.js';
-import { initControls, renderPalette, syncCropUI } from './ui/controls.js';
+import { initControls, renderPalette } from './ui/controls.js';
 import { initLayersPanel, renderLayers } from './ui/layers-panel.js';
 import { initPreview, updatePreview } from './ui/preview.js';
 import { initDownload } from './ui/download.js';
@@ -30,7 +30,6 @@ const state = {
     colors: [],
   },
   layers: [],
-  crop: { ratio: 'auto' },
 };
 
 /**
@@ -53,11 +52,9 @@ function loadPreset(preset) {
   state.resolution = config.resolution;
   state.palette = config.palette;
   state.layers = config.layers;
-  state.crop = { ratio: config.crop?.ratio || 'auto' };
   // Re-render all UI panels.
   renderPalette(state, onChange);
   renderLayers(state, onChange);
-  syncCropUI(state);
   onChange();
 }
 
@@ -72,7 +69,6 @@ function loadFromURL() {
     state.resolution = config.resolution;
     state.palette = config.palette;
     state.layers = config.layers;
-    state.crop = { ratio: config.crop?.ratio || 'auto' };
     return true;
   }
   return false;
